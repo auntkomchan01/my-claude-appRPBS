@@ -97,8 +97,11 @@ input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--ln);b
 <div class="row"><button class="btn" onclick="dR.close()">ยกเลิก</button><button class="btn p" onclick="saveRecv()">บันทึก</button></div></div></dialog>
 <dialog id="dQ"><div class="dh">ยืนยัน</div><div class="db"><div id="qMsg"></div><div class="row"><button class="btn" onclick="dQ.close()">ยกเลิก</button><button class="btn p" onclick="dQ.close();qFn&&qFn()">ตกลง</button></div></div></dialog>
 <dialog id="dA"><div class="dh">ตั้งค่า AI</div><div class="db">
-<label>ผู้ให้บริการ AI<select id="aP" onchange="aShow()"><option value="claude">Claude Sonnet 5.5 (ใช้ได้ในหน้านี้ ไม่ต้องมี API Key)</option><option value="gemini">Google Gemini (ต้องมี API Key)</option></select></label>
+<label>ผู้ให้บริการ AI<select id="aP" onchange="aShow()"><option value="claude">Claude Sonnet 5.5 (ใช้ได้ในหน้านี้ ไม่ต้องมี API Key)</option><option value="anthropic">Claude ผ่าน API Key ของคุณ (ใช้ได้ทุกที่ที่เปิดไฟล์)</option><option value="gemini">Google Gemini (ต้องมี API Key)</option></select></label>
 <div id="aC"><label>ตรวจซ้ำ<select id="aM2"><option value="">ไม่ตรวจซ้ำ (เร็วกว่า)</option><option value="1">ตรวจซ้ำด้วยโมเดล Claude ที่แม่นกว่า (ช้ากว่า ใช้โควตามากกว่า)</option></select></label><div class="hint">ใช้โควตาการใช้งาน Claude ของคุณเอง และต้องเปิดหน้านี้ใน Claude</div></div>
+<div id="aA" style="display:none"><label>Anthropic API Key<input id="aAK" type="password" autocomplete="off" placeholder="sk-ant-... (ขอที่ console.anthropic.com)"></label>
+<div class="r2"><label>โมเดลหลัก<input id="aAM"></label><label>โมเดลตรวจซ้ำ (ไม่บังคับ)<input id="aAM2" placeholder="เช่น claude-opus-5-5"></label></div>
+<div class="hint">ใช้ Claude ได้เมื่อดาวน์โหลดไฟล์ HTML ไปเปิดบนเครื่องหรือเว็บของคุณเอง (หน้าที่เปิดใน Claude บล็อกการเชื่อมต่อออกภายนอก ให้เลือก “Claude Sonnet 5.5” ตัวแรกแทน) ค่าใช้จ่ายคิดตาม API ของคุณ คีย์เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่มีการล็อกอินด้วยบัญชี Claude</div></div>
 <div id="aG" style="display:none"><label>Gemini API Key<input id="aK" type="password" autocomplete="off" placeholder="ขอฟรีที่ aistudio.google.com"></label>
 <div class="r2"><label>โมเดลหลัก<input id="aGM"></label><label>โมเดลตรวจซ้ำ (ไม่บังคับ)<input id="aGM2" placeholder="เช่น gemini-2.5-pro"></label></div>
 <div class="hint">⚠ หน้าที่เปิดใน Claude บล็อกการเชื่อมต่อไป Google จึงเรียก Gemini ไม่ได้ ใช้ได้เฉพาะเมื่อดาวน์โหลดไฟล์ HTML นี้ไปเปิดบนเครื่องหรือเว็บของคุณเอง คีย์เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</div></div>
@@ -277,13 +280,15 @@ function restore(el){const f=el.files[0];if(!f)return;const r=new FileReader();r
 function resetAll(){cf('ล้างข้อมูลทั้งหมด? ข้อมูลจะหายถาวร',()=>{st={items:[],tx:[]};save();render()})}
 
 const AIK='SM_GEMINI_CFG';let gRows=[];
-function cfg(){let o={};try{o=JSON.parse(localStorage.getItem(AIK)||'{}')}catch(e){}const g=o.prov==='gemini';return{prov:g?'gemini':'claude',key:o.key||'',gm:o.gm||'gemini-2.5-flash',gm2:o.gm2||'',m1:g?(o.gm||'gemini-2.5-flash'):'sonnet',m2:g?(o.gm2||''):((o.m2c||o.m2)?'complex':'')}}
+function cfg(){let o={};try{o=JSON.parse(localStorage.getItem(AIK)||'{}')}catch(e){}const pv=o.prov==='gemini'?'gemini':o.prov==='anthropic'?'anthropic':'claude',gm=o.gm||'gemini-2.5-flash',am=o.am||'claude-sonnet-5-5';
+ return{prov:pv,key:o.key||'',gm,gm2:o.gm2||'',ak:o.ak||'',am,am2:o.am2||'',m1:pv==='gemini'?gm:pv==='anthropic'?am:'sonnet',m2:pv==='gemini'?(o.gm2||''):pv==='anthropic'?(o.am2||''):((o.m2c||o.m2)?'complex':'')}}
 let SMP=null;try{if(window.claude&&claude.use)claude.use('sample').then(x=>{SMP=x}).catch(()=>{})}catch(e){}
 const NOAI='ฟีเจอร์ AI ใช้ได้เมื่อเปิดหน้านี้ใน Claude และกดอนุญาตให้ใช้ Claude';
-function needAI(){const c=cfg();if(c.prov==='gemini'){if(c.key)return true;toast('ใส่ Gemini API Key ก่อน');openAI();return false}if(SMP)return true;toast(NOAI);return false}
-function aShow(){const g=$('aP').value==='gemini';$('aC').style.display=g?'none':'';$('aG').style.display=g?'':'none'}
-function openAI(){const c=cfg();$('aP').value=c.prov;$('aM2').value=c.prov==='claude'&&c.m2?'1':'';$('aK').value=c.key;$('aGM').value=c.gm;$('aGM2').value=c.gm2;aShow();$('dA').showModal()}
-function saveAI(){try{localStorage.setItem(AIK,JSON.stringify({prov:$('aP').value,m2c:$('aM2').value==='1',key:$('aK').value.trim(),gm:$('aGM').value.trim()||'gemini-2.5-flash',gm2:$('aGM2').value.trim()}))}catch(e){}$('dA').close();toast('บันทึกการตั้งค่าแล้ว')}
+function needAI(){const c=cfg();if(c.prov==='gemini'){if(c.key)return true;toast('ใส่ Gemini API Key ก่อน');openAI();return false}
+ if(c.prov==='anthropic'){if(c.ak)return true;toast('ใส่ Anthropic API Key ก่อน');openAI();return false}if(SMP)return true;toast(NOAI);return false}
+function aShow(){const v=$('aP').value;$('aC').style.display=v==='claude'?'':'none';$('aA').style.display=v==='anthropic'?'':'none';$('aG').style.display=v==='gemini'?'':'none'}
+function openAI(){const c=cfg();$('aP').value=c.prov;$('aM2').value=c.prov==='claude'&&c.m2?'1':'';$('aK').value=c.key;$('aGM').value=c.gm;$('aGM2').value=c.gm2;$('aAK').value=c.ak;$('aAM').value=c.am;$('aAM2').value=c.am2;aShow();$('dA').showModal()}
+function saveAI(){try{localStorage.setItem(AIK,JSON.stringify({prov:$('aP').value,m2c:$('aM2').value==='1',key:$('aK').value.trim(),gm:$('aGM').value.trim()||'gemini-2.5-flash',gm2:$('aGM2').value.trim(),ak:$('aAK').value.trim(),am:$('aAM').value.trim()||'claude-sonnet-5-5',am2:$('aAM2').value.trim()}))}catch(e){}$('dA').close();toast('บันทึกการตั้งค่าแล้ว')}
 function openG(){if(!needAI())returngRows=[];$('gTb').innerHTML='';$('gSum').style.display='none';$('gSt').textContent='';$('gF').value='';$('dG').showModal()}
 const PROMPT=`คุณคือผู้ช่วยอ่านรายงาน GFMIS "รายงานสรุปรายการเบิกจ่ายของหน่วยงาน" (NAP_RPTW01) ที่แนบเป็น PDF อ่านทุกหน้าและทุกแถวอย่างละเอียด ห้ามข้าม ห้ามเดา ห้ามสร้างข้อมูลที่ไม่มีในเอกสาร
 ตอบเป็น JSON เท่านั้น รูปแบบ: {"caseType":"จ่ายผ่านส่วนราชการ หรือ จ่ายตรงผู้ขาย","rows":[{"recDate":"dd.mm.yyyy ตามที่พิมพ์","postDate":"dd.mm.yyyy","type":"ประเภท เช่น KL KC K0","doc":"เลขที่เอกสาร","ref":"การอ้างอิง เช่น P700000018","vendor":"ชื่อผู้ขาย","code1":"รหัสงบประมาณบรรทัดแรก 11 หลัก","code2":"รหัสงบประมาณบรรทัดที่สอง","gross":จำนวนเงินขอเบิก,"wht":ภาษีหัก ณ ที่จ่าย,"fine":ค่าปรับ,"fee":ค่าธรรมเนียม,"net":จำนวนเงินสุทธิ}],"totalGross":ผลรวมจำนวนเงินขอเบิกท้ายรายงาน,"totalNet":ผลรวมจำนวนเงินสุทธิท้ายรายงาน,"reportCount":จำนวนรายการที่รายงานระบุ หรือ null}
@@ -307,7 +312,15 @@ async function gemG(model,imgs,q){const c=cfg();let r;
  catch(e){throw new Error('เรียก Gemini ไม่ได้ (หน้าที่เปิดใน Claude บล็อกการเชื่อมต่อไป Google) ให้เปลี่ยนไปใช้ Claude ใน “ตั้งค่า AI” หรือดาวน์โหลดไฟล์ HTML ไปเปิดบนเครื่องของคุณเอง')}
  const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
  const tx=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');return JSON.parse(tx.replace(/```json|```/g,'').trim())}
+async function gemA(model,imgs,q){const c=cfg();let r;
+ try{const parts=await Promise.all(imgs.map(async b=>({type:'image',source:{type:'base64',media_type:b.type||'image/jpeg',data:await b64b(b)}})));parts.push({type:'text',text:q});
+  r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':c.ak,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:16000,temperature:0,messages:[{role:'user',content:parts}]})})}
+ catch(e){throw new Error('เรียก Claude API ไม่ได้ (หน้าที่เปิดใน Claude บล็อกการเชื่อมต่อออกภายนอก) ให้ดาวน์โหลดไฟล์ HTML ไปเปิดบนเครื่องของคุณเอง หรือเลือก “Claude Sonnet 5.5” ตัวแรกใน “ตั้งค่า AI” เมื่อเปิดในหน้า Claude')}
+ const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+ const tx=(j.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('').replace(/```json|```/g,'').trim(),a=tx.indexOf('{'),z=tx.lastIndexOf('}');
+ try{return JSON.parse(a>=0&&z>a?tx.slice(a,z+1):tx)}catch(e){throw new Error('AI ตอบรูปแบบไม่ถูกต้อง ลองใหม่อีกครั้ง')}}
 async function gem(tier,f,pr){const c=cfg();
+ if(c.prov==='anthropic'){if(!c.ak)throw new Error('ใส่ Anthropic API Key ก่อน');return gemA(tier,await pdfImgs(f),(pr||PROMPT)+'\n\nตอบเป็น JSON อย่างเดียว')}
  if(c.prov==='gemini'){if(!c.key)throw new Error('ใส่ Gemini API Key ก่อน');return gemG(tier,await pdfImgs(f),(pr||PROMPT)+'\n\nตอบเป็น JSON อย่างเดียว')}
  if(!SMP)throw new Error(NOAI);
  try{const lim=await SMP.limits().catch(()=>null);if(!lim||!lim.images)throw new Error('หน้านี้ยังส่งรูปให้ Claude ไม่ได้ในมุมมองนี้');

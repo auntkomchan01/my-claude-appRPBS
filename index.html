@@ -42,6 +42,7 @@ input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cbd5e1;bord
  <div><h1>ระบบควบคุมงบประมาณเฉพาะส่วน ศม. (ฝกง.ศม. – ผคง.ศม.)</h1><small>ศูนย์การทหารม้า หน่วยถือจ่าย 19-175 · ปีงบประมาณ 2570 และค้างเบิก 2569 · รหัสหน่วยเบิกจ่าย 0200400175</small></div>
  <div class="row">
   <button class="btn p" onclick="openRecv()">+ รับงบเข้าส่วน ศม.</button>
+  <button class="btn a" onclick="openM()">+ บันทึกเบิกด้วยตนเอง</button>
   <button class="btn p" onclick="openPdf()">นำเข้า PDF (AI)</button>
   <button class="btn" onclick="exportXLSX()">ส่งออก Excel</button>
   <button class="btn a" id="fsbtn" onclick="connectFs()">เก็บไฟล์ลงเครื่อง</button>
@@ -82,6 +83,7 @@ input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cbd5e1;bord
  </div>
 
  <div class="c" id="v-t" hidden>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><b>รายการตัดงบ / เบิกจ่าย</b><button class="btn p" onclick="openM()">+ บันทึกเบิกด้วยตนเอง</button></div>
   <select id="fs" onchange="render()" style="max-width:300px;margin-bottom:8px"><option value="">ทุกสถานะ</option><option value="PENDING_GFMIS">รอเบิก GFMIS</option><option value="DISBURSED">เบิกแล้ว</option></select>
   <div class="tw"><table><thead><tr><th>เอกสารตัดงบ (ผคง.)</th><th>วันที่</th><th>รายการ / รหัส</th><th>หมวด</th><th class="n">จำนวนเงิน</th><th>สถานะ</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
  </div>
@@ -125,6 +127,19 @@ input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cbd5e1;bord
   <label>ชื่อหลักสูตร / รายการ *<input id="rname" required></label>
   <label>หมวดรายจ่ายย่อย — บรรทัดละ 1 หมวด รูปแบบ  ชื่อหมวด: จำนวนเงิน *<textarea id="rsub" rows="5" required placeholder="ค่าเบี้ยเลี้ยง: 53310&#10;ค่าอาหาร: 267400"></textarea></label>
   <div class="row"><button type="button" class="btn" onclick="$('dR').close()">ปิด</button><button class="btn p">บันทึก</button></div></form></dialog>
+
+<dialog id="dM"><div class="dh">บันทึกการเบิกงบประมาณด้วยตนเอง</div>
+ <form class="db" onsubmit="subM(event)" style="max-height:82vh;overflow:auto">
+  <label>ค้นหารหัสงบประมาณ / ข้อ / ชื่อรายการ<input id="mq" oninput="mItems()" placeholder="พิมพ์เพื่อกรองรายการในช่องด้านล่าง"><span class="l" id="mqn"></span></label>
+  <label>ลิงก์ตัดงบประมาณ — เลือกรหัสงบประมาณที่มีในระบบ *<select id="mit" required onchange="mSubs()"></select></label>
+  <div class="c" id="mif" style="margin:0;background:#f1f5f0"></div>
+  <label>หมวดรายจ่ายย่อยที่เบิก *<select id="msub" required onchange="mMax()"></select></label>
+  <label>รายละเอียดการเบิก<textarea id="mdesc" rows="2" placeholder="เช่น ค่าอาหารนนส.ทบ. รุ่นที่ 29 งวดเดือน พ.ย. 69"></textarea></label>
+  <div class="r2"><label>เลขที่เอกสาร (หมายเลขเบิก GFMIS) *<input id="mdoc" required placeholder="เช่น 2027-02004-0001245"></label><label>เลขที่ฎีกา<input id="mdika"></label></div>
+  <div class="r2"><label>จำนวนเงินเบิก (บาท) *<input type="number" step="0.01" min="0.01" id="mamt" required><span class="l" id="mmx"></span></label><label>วันที่เบิก *<input type="date" id="mdate" required></label></div>
+  <div class="r2"><label>ประเภทงบประมาณ<input id="mbt" list="btl" placeholder="เช่น งบดำเนินงาน"></label><label>ผู้ดำเนินการ<input id="moff"></label></div>
+  <div class="l">เมื่อบันทึก ระบบถือว่าเบิกจ่ายแล้วและหักยอดจากหมวดย่อยของรหัสงบที่เลือกทันที (ไม่ต้องผ่านใบตัดงบ ผคง.) · ลบ/ย้อนกลับได้ที่แท็บ "ตัดงบ &amp; เบิก GFMIS"</div>
+  <div class="row"><button type="button" class="btn" onclick="$('dM').close()">ปิด</button><button class="btn p">บันทึกการเบิก</button></div></form></dialog>
 
 <dialog id="dW" style="width:min(980px,97vw)"><div class="dh">นำเข้ารายงานเบิกจ่ายจากระบบ GFMIS (รายสัปดาห์)</div>
  <form class="db" onsubmit="doW(event)" style="max-height:82vh;overflow:auto">
@@ -262,6 +277,7 @@ function subG(e){e.preventDefault();const t=st.tx.find(x=>x.id==$('gid').value);
  save();$('dG').close();render();toast(`เบิกจ่าย GFMIS สำเร็จ ตัดยอด ${m(t.amount)} บาท ออกจากงบหลักแล้ว`)}
 function txAct(id,a){const t=st.tx.find(x=>x.id==id);if(!t)return;
  if(a=='cancel'){if(!confirm('ยกเลิกรายการตัดงบนี้ (คืนยอดให้ตัดใหม่ได้)?'))return;st.tx=st.tx.filter(x=>x.id!=id)}
+ else if(String(t.docNo).startsWith('เบิกตรง')){if(!confirm('ลบรายการเบิกตรงนี้ (คืนยอดให้งบหลัก)?'))return;st.tx=st.tx.filter(x=>x.id!=id)}
  else{if(!confirm('ย้อนกลับการเบิกจ่าย GFMIS เป็นสถานะรอเบิก?'))return;Object.assign(t,{status:'PENDING_GFMIS',gDoc:'',gDate:'',officer:'',dika:'',btype:'',wk:'',src:'',batch:''})}
  save();render()}
 function delItem(id){if(st.tx.some(t=>t.itemId==id))return toast('ลบไม่ได้ เพราะมีรายการตัดงบ/เบิกจ่ายแล้ว (ยกเลิกรายการก่อน)',1);
@@ -390,6 +406,32 @@ async function connectFs(){
   const h=await showDirectoryPicker({id:'smbudget',mode:'readwrite'});dirH=h;await hset('dir',h);await syncFs();toast('เชื่อมโฟลเดอร์ข้อมูลแล้ว')
  }catch(e){if(e.name!='AbortError'){console.error(e);toast('เชื่อมโฟลเดอร์ไม่สำเร็จ: '+e.message+' (ลองเลือกโฟลเดอร์ย่อย ไม่ใช่ Desktop/Documents/Downloads โดยตรง)',1)}}}
 window.addEventListener('beforeunload',e=>{if(ft){e.preventDefault();e.returnValue=''}});
+
+// ===== บันทึกการเบิกด้วยตนเอง: กรอกเอง + เลือกลิงก์รหัสงบประมาณที่มีในระบบ =====
+function mItems(){const q=$('mq').value.toLowerCase().trim(),cur=$('mit').value,by={};let n=0;
+ st.items.forEach(i=>{if(q&&!(i.no+' '+i.name+' '+i.code+' '+((ord(i.o)||{}).no||'')).toLowerCase().includes(q))return;(by[i.o]=by[i.o]||[]).push(i);n++});
+ let h='<option value="">— เลือกรหัสงบประมาณ —</option>';
+ st.orders.forEach(o=>{const a=by[o.id];if(!a)return;h+=`<optgroup label="${esc(o.no)}">`+a.map(i=>`<option value="${esc(i.id)}">${esc(i.code)} · ข้อ ${esc(i.no)} ${esc(i.name)}</option>`).join('')+'</optgroup>'});
+ $('mit').innerHTML=h;$('mit').value=[...$('mit').options].some(o=>o.value==cur)?cur:'';
+ $('mqn').textContent=`พบ ${n} จาก ${st.items.length} รายการ`;mSubs()}
+function mSubs(){const i=item($('mit').value),sel=$('msub');sel.innerHTML='';$('mamt').value='';
+ if(!i){$('mif').innerHTML='<span class="l">เลือกรหัสงบประมาณก่อน ระบบจะแสดงวงเงินและหมวดย่อยที่เบิกได้</span>';$('mmx').textContent='';return}
+ const f=fin(i);
+ $('mif').innerHTML=`${esc((ord(i.o)||{}).no)}<br><b>${esc(i.name)}</b><br>รหัส 16 หลัก: <code>${esc(i.code)}</code><br><span class="l">งบส่วน ศม. ${m(f.al)} · เบิกแล้ว ${m(f.db)} · ตัดรอเบิก ${m(f.cm)} · คงตัด/เบิกได้ ${m(f.av)} บาท</span>`;
+ i.subs.forEach(s=>{const u=sum(st.tx.filter(t=>t.itemId==i.id&&t.sub==s.n),t=>t.amount),r=r2(s.a-u),o=document.createElement('option');o.value=s.n;o.dataset.max=r;o.disabled=!(r>0);o.textContent=`${s.n} (เหลือ ${m(r)})`;sel.append(o)});
+ const first=[...sel.options].find(o=>!o.disabled);if(first)sel.value=first.value;mMax()}
+function mMax(){const o=$('msub').selectedOptions[0];
+ if(!o||o.disabled){$('mmx').textContent=$('mit').value?'หมวดนี้ไม่มีวงเงินเหลือ':'';return}
+ $('mamt').max=o.dataset.max;$('mmx').textContent=`เบิกได้สูงสุด ${m(o.dataset.max)} บาท`}
+function openM(){$('mq').value='';$('mdesc').value='';$('mdoc').value='';$('mdika').value='';$('mamt').value='';$('mbt').value='';$('mdate').value=today();$('moff').value='จนท.การเงิน ฝกง.ศม.';mItems();$('dM').showModal()}
+function subM(e){e.preventDefault();const i=item($('mit').value),o=$('msub').selectedOptions[0];
+ if(!i||!o||o.disabled)return toast('เลือกรหัสงบประมาณและหมวดย่อยที่ยังมีวงเงินเหลือ',1);
+ const a=r2(parseFloat($('mamt').value)),mx=Number(o.dataset.max),no=$('mdoc').value.trim(),dk=$('mdika').value.trim(),dt=$('mdate').value;
+ if(!no||!dt)return toast('กรอกเลขที่เอกสารและวันที่เบิก',1);
+ if(!(a>0)||a>mx+.001)return toast(`จำนวนเงินต้องมากกว่า 0 และไม่เกิน ${m(mx)} บาท`,1);
+ if(st.tx.some(t=>t.status=='DISBURSED'&&t.gDoc==no&&(t.dika||'')==dk&&Math.abs(t.amount-a)<.005)&&!confirm('มีรายการเบิกที่เลขที่เอกสาร เลขที่ฎีกา และจำนวนเงินเดียวกันนี้แล้ว ต้องการบันทึกซ้ำหรือไม่?'))return;
+ st.tx.push({id:'TX-'+Date.now(),itemId:i.id,docNo:'เบิกตรง (บันทึกด้วยตนเอง)',date:dt,sub:o.value,amount:a,note:$('mdesc').value.trim()||'เบิกจ่ายผ่าน GFMIS',status:'DISBURSED',gDoc:no,gDate:dt,officer:$('moff').value.trim(),dika:dk,btype:$('mbt').value.trim(),wk:isoWk(dt),src:'manual',batch:''});
+ save();$('dM').close();render();show('t');toast(`บันทึกเบิก ${m(a)} บาท → ${i.no} ${o.value} แล้ว`)}
 
 // ===== นำเข้ารายงาน GFMIS (PDF) รายสัปดาห์: บันทึกหมายเลขเบิก / เลขที่ฎีกา / ประเภทงบประมาณ =====
 const iso=d=>d.toISOString().slice(0,10);

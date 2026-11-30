@@ -1,780 +1,274 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ระบบควบคุมงบประมาณส่วน ศม. (ฝกง.ศม. – ผคง.ศม.)</title>
+<html lang="th"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบคุมงบประมาณ คง. – ฝกง.</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g9:#1f2b1c;--g7:#374a32;--au:#d4af37;--ln:#dfe5db}
-*{box-sizing:border-box}
-body{margin:0;font:14px/1.5 Sarabun,sans-serif;background:#f3f4f1;color:#1e293b}
-header{background:var(--g9);color:#fff;border-bottom:4px solid var(--au);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-h1{font-size:1.05rem;margin:0}header small{color:#c7d2c2}
-.btn{border:0;border-radius:8px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer;background:#e3e8e0;color:var(--g9)}
-.btn.p{background:#059669;color:#fff}.btn.a{background:#d97706;color:#fff}.btn.d{background:#be123c;color:#fff}.btn.s{padding:3px 9px;font-size:.8rem}
-main{max-width:1200px;margin:0 auto;padding:14px}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px}
-.c{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
-.v{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}.l{font-size:.75rem;color:#64748b}
-table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
-th{background:#f1f5f0;font-size:.78rem;white-space:nowrap}tfoot td{font-weight:700;border-top:2px solid #94a3b8}
-.n{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}.tw{overflow-x:auto}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 8px}.tab.on{background:var(--g9);color:#fff}
-.pb{display:flex;height:7px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:4px;max-width:320px}.pb i{display:block;height:100%}
-code{background:#eef2ff;color:#1d4ed8;padding:1px 6px;border-radius:5px;font-size:.78rem}
-dialog{border:0;border-radius:14px;padding:0;width:min(660px,94vw);max-height:92vh}dialog::backdrop{background:#0f172a99}
-.dh{background:var(--g9);color:#fff;padding:12px 16px;font-weight:700}.db{padding:16px;display:grid;gap:10px}
-label{display:grid;gap:3px;font-size:.78rem;font-weight:600}
-input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;width:100%}
+:root{--bg:#f3f4f1;--card:#fff;--tx:#1e293b;--mut:#64748b;--ln:#dfe5db;--hd:#1f2b1c;--au:#d4af37;--ok:#059669;--wa:#d97706;--bad:#be123c;--soft:#e3e8e0;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12160f;--card:#1c2318;--tx:#e8ece4;--mut:#9aa896;--ln:#34402f;--hd:#0c100a;--soft:#2b3526;--inp:#141a11;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12160f;--card:#1c2318;--tx:#e8ece4;--mut:#9aa896;--ln:#34402f;--hd:#0c100a;--soft:#2b3526;--inp:#141a11;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Sarabun,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--hd);color:#fff;border-bottom:4px solid var(--au);padding:12px 16px}
+h1{font-size:1.1rem;margin:0}header small{color:#c7d2c2}
+.btn{border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--soft);color:var(--tx)}
+.p{background:var(--ok);color:#fff}.a{background:var(--wa);color:#fff}.d{background:var(--bad);color:#fff}.s{padding:3px 10px;font-size:.82rem}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.role button{padding:14px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-align:left}
+.role button small{display:block;font-weight:400;color:var(--mut)}
+.role button.on{border-color:var(--au);background:var(--hd);color:#fff}.role button.on small{color:#c7d2c2}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:10px}
+.v{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}.l{font-size:.78rem;color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.bar .sp{flex:1}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:.8rem;white-space:nowrap}.n{text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-top:2px solid var(--mut)}
+.pb{display:flex;height:7px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px;min-width:90px}.pb i{display:block;height:100%}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.74rem;font-weight:600}.pe{background:#fef3c7;color:#92400e}.ok{background:#d1fae5;color:#065f46}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--tx)}dialog::backdrop{background:#0f172a99}
+.dh{background:var(--hd);color:#fff;padding:12px 16px;font-weight:700}.db{padding:16px;display:grid;gap:10px}
+label{display:grid;gap:3px;font-size:.82rem;font-weight:600}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;width:100%;background:var(--inp);color:var(--tx)}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.r2{grid-template-columns:1fr}}
 .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.72rem;font-weight:600}.pe{background:#fef3c7;color:#92400e}.ok{background:#d1fae5;color:#065f46}
-.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-#toast{position:fixed;top:12px;right:12px;z-index:99;display:grid;gap:6px;max-width:92vw}
-#toast div{background:var(--g9);color:#fff;padding:9px 14px;border-radius:9px;border-left:4px solid var(--au)}#toast .e{border-color:#f43f5e}
-</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head>
-<body>
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;background:var(--hd);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99}
+.hint{color:var(--mut);font-size:.85rem}.warn{color:var(--bad);font-weight:600}
+</style></head><body>
 <div id="toast"></div>
-<header>
- <div><h1>ระบบควบคุมงบประมาณเฉพาะส่วน ศม. (ฝกง.ศม. – ผคง.ศม.)</h1><small>ศูนย์การทหารม้า หน่วยถือจ่าย 19-175 · ปีงบประมาณ 2570 และค้างเบิก 2569 · รหัสหน่วยเบิกจ่าย 0200400175</small></div>
- <div class="row">
-  <button class="btn p" onclick="openRecv()">+ รับงบเข้าส่วน ศม.</button>
-  <button class="btn a" onclick="openM()">+ บันทึกเบิกด้วยตนเอง</button>
-  <button class="btn p" onclick="openPdf()">นำเข้า PDF (AI)</button>
-  <button class="btn" onclick="exportXLSX()">ส่งออก Excel</button>
-  <button class="btn a" id="fsbtn" onclick="connectFs()">เก็บไฟล์ลงเครื่อง</button>
-  <button class="btn" onclick="openAI()">ตั้งค่า AI</button>
-  <button class="btn" onclick="exportCSV('master')">CSV ทะเบียนคุม</button>
-  <button class="btn" onclick="exportCSV('tx')">CSV รายการเบิก</button>
-  <button class="btn" onclick="backup()">สำรองข้อมูล</button>
-  <button class="btn" onclick="$('rf').click()">กู้คืน</button>
-  <button class="btn d" onclick="resetAll()">รีเซ็ต</button>
-  <input type="file" id="rf" accept=".json" hidden onchange="restore(this)">
- </div>
-</header>
+<header><h1>ระบบคุมงบประมาณ ส่วน ศม.</h1><small>คง. บริหารงบ (รับ–ตัด) · ฝกง. ควบคุมการเบิกจ่าย (เบิก–จ่าย)</small></header>
 <main>
- <div class="c" id="fss" style="font-size:.85rem;padding:8px 12px"></div>
- <div class="c" id="wkn" style="font-size:.85rem;padding:8px 12px"></div>
- <section class="k">
-  <div class="c"><div class="l">งบส่วน ศม. (งบหลัก)</div><div class="v" id="k1">0</div><div class="l" id="k1s"></div></div>
-  <div class="c"><div class="l">ผคง.ศม. ตัดงบ รอ ฝกง. เบิก GFMIS</div><div class="v" id="k2" style="color:#d97706">0</div><div class="l" id="k2s"></div></div>
-  <div class="c"><div class="l">ฝกง.ศม. เบิกจ่าย GFMIS แล้ว</div><div class="v" id="k3" style="color:#059669">0</div><div class="l" id="k3s"></div></div>
-  <div class="c" style="background:var(--g9);color:#fff"><div class="l" style="color:#c7d2c2">งบคงเหลือสุทธิ (หักเบิกแล้ว)</div><div class="v" id="k4" style="color:var(--au)">0</div><div class="l" id="k4s" style="color:#c7d2c2"></div></div>
- </section>
-
- <div class="c"><b>สถานะรายคำสั่งจ่าย</b> <span class="l">(เขียว = เบิกแล้ว, ส้ม = ตัดรอเบิก)</span><div id="ov"></div></div>
-
- <div class="tabs">
-  <button class="btn tab" id="t-g" onclick="show('g')">ทะเบียนเบิกจ่าย GFMIS (หลัก) <span class="tag ok" id="gp">0</span></button>
-  <button class="btn tab on" id="t-m" onclick="show('m')">ทะเบียนคุมงบหลัก</button>
-  <button class="btn tab" id="t-t" onclick="show('t')">ตัดงบ (ผคง.) &amp; เบิก GFMIS (ฝกง.) <span class="tag pe" id="bp">0</span></button>
-  <button class="btn tab" id="t-o" onclick="show('o')">ทะเบียนคำสั่งจ่าย</button>
-  <button class="btn tab" id="t-w" onclick="show('w')">รอบสัปดาห์ GFMIS</button>
-  <input id="q" placeholder="ค้นหา รหัส 16 หลัก / รายการ / เลขที่เอกสาร" oninput="render()" style="max-width:320px;margin-left:auto">
- </div>
-
- <div id="v-g" hidden>
- <section class="k" id="gkp"></section>
- <div class="c" id="gctl"></div>
- <div class="c">
-  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><b>ทะเบียนเบิกจ่ายจากระบบ GFMIS <span class="l">(บันทึกหลักของแผนกการเงิน · รายงาน NAP_RPTW01)</span></b><span class="row"><button class="btn p" onclick="openL()">นำเข้ารายงาน GFMIS (PDF)</button><button class="btn" onclick="exportGL()">CSV ทะเบียน GFMIS</button></span></div>
-  <div class="row" style="justify-content:flex-start;margin-bottom:8px"><select id="gk" onchange="render()" style="max-width:260px"><option value="">ทุกกรณี</option><option value="direct">กรณีจ่ายตรงผู้ขาย</option><option value="dept">กรณีจ่ายผ่านส่วนราชการ</option></select><select id="gc" onchange="render()" style="max-width:420px"></select></div>
-  <div class="tw"><table><thead><tr><th>วันที่บันทึก</th><th>ประเภท</th><th>เลขที่เอกสาร / อ้างอิง</th><th>ผู้ขาย / ผู้รับเงิน</th><th>กรณี</th><th>รหัสงบประมาณ</th><th class="n">ขอเบิก</th><th class="n">ภาษี/ค่าธรรมเนียม</th><th class="n">สุทธิ</th><th>ลิงก์งบ</th><th></th></tr></thead><tbody id="gb"></tbody><tfoot id="gf"></tfoot></table></div>
- </div>
- <div class="c"><b>สรุปตามรหัสงบประมาณ</b> <span class="l">(ตามตัวกรองด้านบน)</span>
-  <div class="tw"><table><thead><tr><th>รหัสงบประมาณ</th><th>ชื่อ / คำอธิบาย</th><th>ชุดงบที่ใช้ตัด</th><th class="n">รายการ</th><th class="n">ขอเบิก</th><th class="n">สุทธิ</th></tr></thead><tbody id="gs"></tbody></table></div></div>
+<div class="role">
+<button id="r-k" onclick="role('k')">คง. – บริหารงบประมาณ<small>รับงบ · ตัดงบให้ ฝกง.</small></button>
+<button id="r-f" onclick="role('f')">ฝกง. – ควบคุมการเบิก<small>เบิกงบ · จ่ายงบ (บันทึกเลขเบิก)</small></button>
 </div>
-
- <div class="c" id="v-m">
-  <select id="fo" onchange="render()" style="max-width:420px;margin-bottom:8px"></select>
-  <div class="tw"><table><thead><tr><th>ข้อ</th><th>รายการ / รหัสงบประมาณ</th><th class="n">งบส่วน ศม.</th><th class="n">ตัดรอเบิก</th><th class="n">เบิกแล้ว</th><th class="n">คงเหลือสุทธิ</th><th></th></tr></thead>
-  <tbody id="mb"></tbody>
-  <tfoot><tr><td colspan="2" class="n">รวม (บาท)</td><td class="n" id="f1"></td><td class="n" id="f2"></td><td class="n" id="f3"></td><td class="n" id="f4"></td><td></td></tr></tfoot></table></div>
- </div>
-
- <div class="c" id="v-t" hidden>
-  <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><b>รายการตัดงบ / เบิกจ่าย</b><button class="btn p" onclick="openM()">+ บันทึกเบิกด้วยตนเอง</button></div>
-  <select id="fs" onchange="render()" style="max-width:300px;margin-bottom:8px"><option value="">ทุกสถานะ</option><option value="PENDING_GFMIS">รอเบิก GFMIS</option><option value="DISBURSED">เบิกแล้ว</option></select>
-  <div class="tw"><table><thead><tr><th>เอกสารตัดงบ (ผคง.)</th><th>วันที่</th><th>รายการ / รหัส</th><th>หมวด</th><th class="n">จำนวนเงิน</th><th>สถานะ</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
- </div>
-
- <div id="v-o" hidden><div class="og" id="ob"></div></div>
-
- <div class="c" id="v-w" hidden>
-  <div class="row" style="justify-content:space-between;align-items:center"><b>ประวัติการนำเข้ารายงาน GFMIS (PDF) รายสัปดาห์</b><button class="btn p" onclick="openW()">นำเข้ารายงาน GFMIS</button></div>
-  <div class="tw"><table><thead><tr><th>รอบสัปดาห์</th><th>วันที่นำเข้า</th><th>ไฟล์</th><th class="n">แถวที่อ่านได้</th><th class="n">จับคู่ใบตัดงบ</th><th class="n">เบิกตรง</th><th class="n">ยอดบันทึก (บาท)</th></tr></thead><tbody id="wbt"></tbody></table></div>
-  <b style="display:block;margin-top:14px">สรุปเบิกจ่ายแล้ว แยกรายสัปดาห์ × ประเภทงบประมาณ</b>
-  <div class="tw"><table><thead><tr><th>รอบสัปดาห์</th><th>ประเภทงบประมาณ</th><th class="n">เบิกจ่ายแล้ว (บาท)</th></tr></thead><tbody id="wss"></tbody></table></div>
- </div>
+<section class="k" id="kpi"></section>
+<div id="view"></div>
+<div class="bar"><span class="sp"></span>
+<button class="btn" onclick="exportX()">ส่งออก Excel</button>
+<button class="btn" onclick="backup()">สำรองข้อมูล</button>
+<button class="btn" onclick="document.getElementById('rf').click()">กู้คืน / นำเข้าไฟล์เดิม</button>
+<button class="btn d" onclick="resetAll()">ล้างข้อมูล</button>
+<input type="file" id="rf" accept=".json" hidden onchange="restore(this)"></div>
+<p class="hint">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ ควรกด “สำรองข้อมูล” เป็นระยะ</p>
 </main>
 
-<dialog id="dC"><div class="dh" id="ct">ตัดงบ</div><div class="db">
- <div class="l" id="ci"></div>
- <div class="tw"><table><thead><tr><th>หมวดย่อย</th><th class="n">วงเงิน</th><th class="n">ตัดแล้ว</th><th class="n">คงเหลือตัดได้</th></tr></thead><tbody id="cs"></tbody></table></div>
- <form id="cf" onsubmit="subCut(event)" class="db" style="padding:0"><input type="hidden" id="cid">
-  <div class="r2"><label>เลขที่เอกสารตัดงบ (ผคง.ศม.)<input id="cdoc" required></label><label>วันที่ตัดงบ<input type="date" id="cdate" required></label></div>
-  <div class="r2"><label>หมวดย่อยที่จะตัด<select id="csub" onchange="cmax()"></select></label><label>จำนวนเงิน (บาท)<input type="number" step="0.01" min="0.01" id="camt" required><span class="l" id="cmx"></span></label></div>
-  <label>หมายเหตุ<input id="cnote"></label>
-  <div class="row"><button type="button" class="btn" onclick="$('dC').close()">ปิด</button><button class="btn a">ยืนยันตัดงบ &amp; ส่ง ฝกง.ศม.</button></div>
- </form></div></dialog>
+<dialog id="dI"><div class="dh" id="dIt">รับงบ</div><div class="db">
+<label>เลขที่/ลำดับ<input id="iNo"></label>
+<label>ชื่อรายการงบ<input id="iName"></label>
+<div class="r2"><label>หมวดรายจ่าย (รายการย่อย)<input id="iSub" placeholder="เช่น ค่าใช้สอย"></label>
+<label>จำนวนเงินที่ได้รับ (บาท)<input id="iAmt" type="number" step="0.01"></label></div>
+<label>รหัสงบ (ถ้ามี)<input id="iCode"></label>
+<div class="row"><button class="btn" onclick="dI.close()">ยกเลิก</button><button class="btn p" onclick="saveItem()">บันทึก</button></div></div></dialog>
 
-<dialog id="dG"><div class="dh">ฝกง.ศม. บันทึกเบิกจ่ายผ่าน New GFMIS Thai</div>
- <form class="db" onsubmit="subG(event)"><input type="hidden" id="gid"><div class="c" id="gi" style="margin:0;background:#ecfdf5"></div>
-  <label>หมายเลขเบิก (เลขที่เอกสารเบิกใน GFMIS) *<input id="gdoc" required placeholder="เช่น 2027-02004-0001245"></label>
-  <div class="r2"><label>เลขที่ฎีกาเบิก<input id="gdika"></label><label>ประเภทงบประมาณ<input id="gbt" list="btl" placeholder="เช่น งบดำเนินงาน"></label></div>
-  <datalist id="btl"><option value="งบบุคลากร"><option value="งบดำเนินงาน"><option value="งบลงทุน"><option value="งบเงินอุดหนุน"><option value="งบรายจ่ายอื่น"></datalist>
-  <div class="r2"><label>วันที่บันทึกใน GFMIS<input type="date" id="gdate" required></label><label>ผู้ดำเนินการ<input id="goff" value="จนท.การเงิน ฝกง.ศม."></label></div>
-  <div class="l">เมื่อยืนยัน ระบบถือว่าเบิกจ่ายสมบูรณ์และตัดยอดออกจากงบหลักทันที (ย้อนกลับได้ที่แท็บรายการ)</div>
-  <div class="row"><button type="button" class="btn" onclick="$('dG').close()">ปิด</button><button class="btn p">ยืนยันเบิกจ่าย</button></div></form></dialog>
+<dialog id="dC"><div class="dh">ตัดงบ ส่งให้ ฝกง. เบิก</div><div class="db">
+<label>รายการงบ<select id="cItem" onchange="fillSubs()"></select></label>
+<label>หมวดรายจ่าย<select id="cSub" onchange="showRem()"></select></label>
+<div class="hint" id="cRem"></div>
+<div class="r2"><label>จำนวนเงินที่ตัด (บาท)<input id="cAmt" type="number" step="0.01"></label>
+<label>วันที่ตัดงบ<input id="cDate" type="date"></label></div>
+<label>เลขที่เอกสารตัดงบ<input id="cDoc"></label>
+<label>หมายเหตุ<input id="cNote"></label>
+<div class="row"><button class="btn" onclick="dC.close()">ยกเลิก</button><button class="btn a" onclick="saveCut()">ตัดงบ</button></div></div></dialog>
 
-<dialog id="dR"><div class="dh">รับงบประมาณเข้าส่วน ศม.</div>
- <form class="db" onsubmit="subR(event)" style="max-height:80vh;overflow:auto">
-  <div class="r2"><label>คำสั่งจ่าย / ไตรมาส *<input id="rno" required list="ol" placeholder="กห 0406/xxxx (งวด 1 ครั้ง x)"></label><label>หนังสืออ้างอิง<input id="rref" placeholder="สปช.ทบ. ที่ ... ลง ..."></label></div>
-  <datalist id="ol"></datalist>
-  <div class="r2"><label>วันที่รับ<input type="date" id="rdate" required></label><label>กำหนดเบิกจ่าย<input id="rdl" value="ภายใน มี.ค. 70"></label></div>
-  <div class="r2"><label>กลุ่มงบงาน<input id="rwg" value="งบงานฝึกอบรมและศึกษาประจำปี"></label><label>ชุดรหัส GFMIS<select id="rgf"><option value="A">ฝึกอบรม/ยุทธการ/ศึกษา (7011500)</option><option value="B">กิจการพลเรือน (7011220)</option><option value="C">บุคลากรภาครัฐ ค้างเบิก (7011150)</option></select></label></div>
-  <div class="r2"><label>ข้อ / ลำดับ *<input id="rit" required></label><label>รหัสงบประมาณ 16 หลัก *<input id="rcode" required placeholder="70 15 14 1 02 35 13 611210"></label></div>
-  <label>ชื่อหลักสูตร / รายการ *<input id="rname" required></label>
-  <label>หมวดรายจ่ายย่อย — บรรทัดละ 1 หมวด รูปแบบ  ชื่อหมวด: จำนวนเงิน *<textarea id="rsub" rows="5" required placeholder="ค่าเบี้ยเลี้ยง: 53310&#10;ค่าอาหาร: 267400"></textarea></label>
-  <div class="row"><button type="button" class="btn" onclick="$('dR').close()">ปิด</button><button class="btn p">บันทึก</button></div></form></dialog>
+<dialog id="dP"><div class="dh">เบิกจ่าย (ฝกง.)</div><div class="db">
+<div id="pInfo" class="hint"></div>
+<div class="r2"><label>จำนวนที่เบิกครั้งนี้ (บาท)<input id="pAmt" type="number" step="0.01"></label>
+<label>วันที่เบิก<input id="pDate" type="date"></label></div>
+<label>เลขที่เอกสารเบิก/จ่าย (GFMIS)<input id="pDoc"></label>
+<div class="row"><button class="btn" onclick="dP.close()">ยกเลิก</button><button class="btn p" onclick="savePay()">บันทึกเบิกจ่าย</button></div></div></dialog>
 
-<dialog id="dM" style="width:min(980px,97vw)"><div class="dh">บันทึกการเบิกงบประมาณด้วยตนเอง</div>
- <form class="db" onsubmit="subM(event)" style="max-height:84vh;overflow:auto">
-  <div class="c" style="margin:0;background:#fffbeb">
-   <label>แนบ PDF เอกสารเบิก (ไม่บังคับ) — ให้ Gemini อ่านแล้วกรอกข้อมูลและลิงก์รหัสงบประมาณให้<input type="file" id="mpdf" accept="application/pdf" multiple></label>
-   <div class="row" style="justify-content:flex-start;align-items:center;margin-top:8px"><button type="button" class="btn a" id="mgo" onclick="runM()">ให้ Gemini อ่านเอกสาร</button><span class="l" id="mst"></span></div>
-   <div id="mbatch" hidden style="margin-top:10px">
-    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><label style="display:flex;gap:6px;align-items:center;font-weight:600;font-size:.85rem"><input type="checkbox" id="mall" style="width:auto" onchange="mAll(this.checked)"> เลือกทั้งหมด <span class="l" id="mcnt"></span></label><button type="button" class="btn p" id="mbs" onclick="saveMB()">บันทึกรายการที่เลือก</button></div>
-    <div class="tw"><table><thead><tr><th></th><th>วันที่</th><th class="n">จำนวนเงิน</th><th>เลขที่เอกสาร</th><th>ผลการจับคู่ / ลิงก์งบ</th><th></th></tr></thead><tbody id="mbody"></tbody></table></div>
-   </div>
-   <div class="l" id="mrm" style="margin-top:6px"></div>
-  </div>
-  <div class="r2"><label>วัน เดือน ปี ที่เบิก *<input type="date" id="mdate" required></label><label>จำนวนเงิน (บาท) *<input type="number" step="0.01" min="0.01" id="mamt" required oninput="mLink()"></label></div>
-  <label>เลขที่เอกสารอ้างอิง *<input id="mdoc" required oninput="mLink()" placeholder="หมายเลขเบิก GFMIS หรือเลขที่เอกสารตัดงบ ผคง."></label>
-  <div id="mpd" class="c" style="margin:0;background:#ecfdf5" hidden></div>
-  <div id="mdirect" style="display:grid;gap:10px">
-   <label>ลิงก์รหัสงบประมาณ — ค้นหา (รหัส / ข้อ / ชื่อรายการ)<input id="mq" oninput="mItems()" placeholder="พิมพ์เพื่อกรองรายการ"><span class="l" id="mqn"></span></label>
-   <label>เลือกรหัสงบประมาณที่มีในระบบ *<select id="mit" onchange="mSubs()"></select></label>
-   <div class="c" id="mif" style="margin:0;background:#f1f5f0"></div>
-   <label>หมวดรายจ่ายย่อยที่ตัดยอด *<select id="msub" onchange="mMax()"></select></label>
-  </div>
-  <div class="l" id="mmx"></div>
-  <div class="l">ระบบตัดยอดจากหมวดย่อยของรหัสงบที่ลิงก์และถือเป็นเบิกจ่ายแล้วทันที · ถ้าเลขที่เอกสาร/จำนวนเงินตรงกับใบตัดงบ ผคง. ที่รอเบิก ระบบจะเสนอให้ปิดใบตัดงบนั้นแทนการตัดซ้ำ · ลบ/ย้อนกลับได้ที่แท็บ "ตัดงบ &amp; เบิก GFMIS"</div>
-  <div class="row"><button type="button" class="btn" onclick="$('dM').close()">ปิด</button><button class="btn p">บันทึกการเบิก</button></div></form></dialog>
-
-<dialog id="dW" style="width:min(980px,97vw)"><div class="dh">นำเข้ารายงานเบิกจ่ายจากระบบ GFMIS (รายสัปดาห์)</div>
- <form class="db" onsubmit="doW(event)" style="max-height:82vh;overflow:auto">
-  <div class="r2"><label>รอบสัปดาห์ที่นำเข้า<input type="week" id="wwk" required></label><label>ไฟล์ PDF จาก GFMIS (หลายไฟล์ได้ รวมไม่เกิน 15 MB)<input type="file" id="wpdf" accept="application/pdf" multiple></label></div>
-  <label>ขอบเขตหน่วยที่ต้องการกลั่น<input id="wscope" value="ศูนย์การทหารม้า (ศม.) หน่วยถือจ่าย 19-175"></label>
-  <div class="row" style="justify-content:flex-start;align-items:center"><button type="button" class="btn a" id="wgo" onclick="runW()">ให้ Gemini อ่านรายงาน GFMIS</button><span class="l" id="wstat"></span></div>
-  <div class="l">ระบบจับคู่กับใบตัดงบที่รอเบิก (ตามเลขที่เอกสารตัดงบ/จำนวนเงิน/หมวด) แล้วบันทึกหมายเลขเบิก เลขที่ฎีกา ประเภทงบประมาณ และตัดยอดออกจากงบหลัก · รายการที่เคยบันทึกแล้วจะถูกข้ามอัตโนมัติ</div>
-  <div id="wsum" class="tw"></div>
-  <details><summary class="l">ข้อมูล JSON ที่ AI อ่านได้ (แก้ไขได้ ระบบจะจับคู่ใหม่ทันที)</summary><textarea id="wjs" rows="8" oninput="wmatch()" style="font-family:monospace;font-size:.78rem"></textarea></details>
-  <div class="row"><button type="button" class="btn" onclick="$('dW').close()">ปิด</button><button class="btn p" id="wbtn" disabled>บันทึกการเบิกจ่ายที่เลือก</button></div></form></dialog>
-
-<dialog id="dK" style="width:min(1180px,97vw)"><div class="dh">ตัดงบลงรายการ — จัดสรรยอดเบิกจริงตามทะเบียน GFMIS เข้าคำสั่งจ่ายของส่วน ศม.</div>
- <form class="db" onsubmit="saveK(event)" style="max-height:84vh;overflow:auto">
-  <div class="l">ร่างการจัดสรร: รายงาน GFMIS ไม่ระบุข้อ/หมวดย่อย ระบบจึงเรียงตัดตามชุดรหัส GFMIS → คำสั่งจ่ายที่รับก่อน → ข้อ → หมวดย่อยที่ยังมีวงเงินเหลือ และแยกยอดข้ามหมวดให้อัตโนมัติ · ติ๊กเลือกทีละรายการหรือทั้งหมด (ร่างคำนวณใหม่ทุกครั้งที่เลือก) · ตรวจก่อนยืนยัน และย้อนกลับได้ที่แท็บ "ตัดงบ &amp; เบิก GFMIS"</div>
-  <div id="ksum"></div>
-  <div class="row"><button type="button" class="btn" onclick="$('dK').close()">ปิด</button></div></form></dialog>
-
-<dialog id="dL" style="width:min(1100px,97vw)"><div class="dh">นำเข้ารายงานสรุปรายการเบิกจ่ายของหน่วยงาน (NAP_RPTW01) เข้าทะเบียนหลัก</div>
- <form class="db" onsubmit="saveL(event)" style="max-height:84vh;overflow:auto">
-  <label>ไฟล์ PDF จาก GFMIS (กรณีจ่ายตรงผู้ขาย / จ่ายผ่านส่วนราชการ เลือกได้หลายไฟล์ รวมไม่เกิน 15 MB)<input type="file" id="lpdf" accept="application/pdf" multiple></label>
-  <div class="row" style="justify-content:flex-start;align-items:center"><button type="button" class="btn a" id="lgo" onclick="runL()">ให้ Gemini อ่านรายงาน</button><span class="l" id="lst"></span></div>
-  <div id="lsum"></div>
-  <details><summary class="l">ข้อมูล JSON ที่อ่านได้ (แก้ไขได้ ระบบตรวจใหม่ทันที)</summary><textarea id="ljs" rows="8" oninput="lParse()" style="font-family:monospace;font-size:.78rem"></textarea></details>
-  <div class="row"><button type="button" class="btn" onclick="$('dL').close()">ปิด</button></div></form></dialog>
-
-<dialog id="dA"><div class="dh">ตั้งค่า Gemini AI</div>
- <form class="db" onsubmit="subAI(event)">
-  <label>Gemini API Key<input id="aik" type="password" required autocomplete="off" placeholder="AIza..."></label>
-  <label>ชื่อโมเดล (นำเข้า PDF ทั่วไป)<input id="aim" value="gemini-2.5-flash"></label>
-  <label>ชื่อโมเดลอ่านเอกสารเบิกด้วยตนเอง (ละเอียดที่สุด)<input id="aim2" list="aml" value="gemini-3.1-pro-preview"></label><datalist id="aml"><option value="gemini-3.1-pro-preview"><option value="gemini-2.5-pro"><option value="gemini-3.7-flash"></datalist>
-  <div class="l">• Key เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น และส่งตรงไปยัง Google (ถ้าให้หลายคนใช้ ควรเรียกผ่านเซิร์ฟเวอร์กลางแทน)<br>• ไฟล์ PDF ที่นำเข้าจะถูกส่งไปประมวลผลที่ Google ตรวจสอบชั้นความลับของเอกสารก่อนใช้งาน<br>• ถ้าโมเดลถูกยกเลิกหรือเปลี่ยนชื่อ ให้แก้ชื่อโมเดลที่นี่</div>
-  <div class="row"><button type="button" class="btn" onclick="$('dA').close()">ปิด</button><button class="btn p">บันทึก</button></div></form></dialog>
-
-<dialog id="dP" style="width:min(820px,96vw)"><div class="dh">นำเข้าข้อมูลจาก PDF ด้วย Gemini AI</div>
- <form class="db" onsubmit="doImport(event)" style="max-height:80vh;overflow:auto">
-  <label>ไฟล์ PDF คำสั่งจ่าย / หนังสืออนุมัติ (เลือกได้หลายไฟล์ รวมไม่เกิน 15 MB)<input type="file" id="pf" accept="application/pdf" multiple></label>
-  <label>ขอบเขตหน่วยที่ต้องการกลั่น<input id="pscope" value="ศูนย์การทหารม้า (ศม.) หน่วยถือจ่าย 19-175"></label>
-  <div class="row" style="justify-content:flex-start;align-items:center"><button type="button" class="btn a" id="pgo" onclick="runAI()">ให้ Gemini อ่านและกลั่นข้อมูล</button><span class="l" id="pst"></span></div>
-  <div id="psum" class="tw"></div>
-  <label>ผลลัพธ์ JSON (ตรวจและแก้ไขได้ก่อนนำเข้า)<textarea id="pjs" rows="10" oninput="pre()" style="font-family:monospace;font-size:.78rem"></textarea></label>
-  <div class="row"><button type="button" class="btn" onclick="$('dP').close()">ปิด</button><button class="btn p" id="pbtn" disabled>นำเข้าเข้าทะเบียนคุม</button></div></form></dialog>
-
+<dialog id="dR"><div class="dh">บันทึกรับยอดตัดงบจาก คง.</div><div class="db">
+<label>รายการงบ<input id="rName" list="rList" placeholder="พิมพ์ชื่อ หรือเลือกจากรายการเดิม"></label><datalist id="rList"></datalist>
+<div class="r2"><label>หมวดรายจ่าย<input id="rSub" placeholder="เช่น ค่าใช้สอย"></label>
+<label>จำนวนเงินที่ คง. ตัดให้ (บาท)<input id="rAmt" type="number" step="0.01"></label></div>
+<div class="r2"><label>เลขที่เอกสารตัดงบ<input id="rDoc"></label><label>วันที่ตัดงบ<input id="rDate" type="date"></label></div>
+<label>หมายเหตุ<input id="rNote"></label>
+<div class="row"><button class="btn" onclick="dR.close()">ยกเลิก</button><button class="btn p" onclick="saveRecv()">บันทึก</button></div></div></dialog>
+<dialog id="dQ"><div class="dh">ยืนยัน</div><div class="db"><div id="qMsg"></div><div class="row"><button class="btn" onclick="dQ.close()">ยกเลิก</button><button class="btn p" onclick="dQ.close();qFn&&qFn()">ตกลง</button></div></div></dialog>
+<dialog id="dA"><div class="dh">ตั้งค่า Gemini AI</div><div class="db">
+<label>Gemini API Key<input id="aK" type="password" autocomplete="off" placeholder="ขอฟรีที่ aistudio.google.com"></label>
+<div class="r2"><label>โมเดลหลัก<input id="aM1"></label><label>โมเดลตรวจซ้ำ (ไม่บังคับ)<input id="aM2" placeholder="เช่น gemini-2.5-pro"></label></div>
+<div class="hint">คีย์เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าใส่โมเดลตรวจซ้ำ ระบบจะอ่าน PDF 2 รอบแล้วเทียบกัน</div>
+<div class="row"><button class="btn" onclick="dA.close()">ยกเลิก</button><button class="btn p" onclick="saveAI()">บันทึก</button></div></div></dialog>
+<dialog id="dG" style="width:min(980px,96vw)"><div class="dh">นำเข้ารายงานเบิกจ่าย GFMIS จาก PDF (Gemini AI)</div><div class="db">
+<label>เลือกไฟล์ PDF (เลือกได้หลายไฟล์ เช่น จ่ายผ่านส่วนราชการ + จ่ายตรงผู้ขาย)<input id="gF" type="file" accept=".pdf,application/pdf" multiple></label>
+<div class="row" style="justify-content:flex-start"><button class="btn a" id="gGo" onclick="runAI()">อ่านและตรวจสอบด้วย AI</button><span id="gSt" class="hint"></span></div>
+<div id="gSum" class="c" style="display:none"></div>
+<div class="tw" style="max-height:46vh;overflow:auto"><table><thead><tr><th></th><th>วันที่</th><th>เลขที่เอกสาร</th><th>อ้างอิง</th><th>รหัสงบ</th><th class="n">ยอดขอเบิก</th><th>ผลตรวจสอบ</th></tr></thead><tbody id="gTb"></tbody></table></div>
+<div class="row"><button class="btn" onclick="dG.close()">ปิด</button><button class="btn p" onclick="saveG()">บันทึกรายการที่เลือกเป็น “เบิกจ่ายแล้ว”</button></div></div></dialog>
+<dialog id="dN" style="width:min(980px,96vw)"><div class="dh">นำเข้างบประมาณที่ได้รับ จาก GFMIS (NFMA46) ด้วย Gemini AI</div><div class="db">
+<label>เลือกไฟล์ PDF รายงาน NFMA46 (เลือกได้หลายไฟล์)<input id="nF" type="file" accept=".pdf,application/pdf" multiple></label>
+<div class="row" style="justify-content:flex-start"><button class="btn a" id="nGo" onclick="runN()">อ่านและตรวจสอบด้วย AI</button><span id="nSt" class="hint"></span></div>
+<div id="nSum" class="c" style="display:none"></div>
+<div class="tw" style="max-height:46vh;overflow:auto"><table><thead><tr><th></th><th>วันที่</th><th>เลขที่เอกสาร</th><th>รหัสงบ</th><th>รายละเอียด</th><th class="n">จำนวนเงิน</th><th>ผลตรวจสอบ</th></tr></thead><tbody id="nTb"></tbody></table></div>
+<div class="row"><button class="btn" onclick="dN.close()">ปิด</button><button class="btn p" onclick="saveN()">บันทึกรายการที่เลือกเป็น “งบที่ได้รับ”</button></div></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-const KEY='CAVALRY_SM_2570_R6',OLD='CAVALRY_SM_ONLY_2570_R5',$=id=>document.getElementById(id);
-const S={a:'ค่าตอบแทน',b:'ค่าเบี้ยเลี้ยง พลฯ, นนส.',c:'ค่าใช้สอยอื่น ๆ',d:'ค่าเบี้ยเลี้ยง',e:'ค่าอาหาร',f:'ค่าเช่าที่พัก',g:'ค่าวัสดุอื่น ๆ'};
-const GF={A:['02004090004005000033','7011500','02004708723000000'],B:['02004132001002000000','7011220','02004700537900000'],C:['02004140003001000000','7011150 / 7011220','02004708325300000']};
-const P='สปช.ทบ. ด่วนมาก ที่ ';
-function seed(){
- const wg='งบงานฝึกอบรมและศึกษาประจำปี',dl='ภายใน มี.ค. 70';
- const O=[['Q1','กห 0406/4220 (งวด 1 ครั้ง 4 - ไตรมาส 1 ส่วน ศม.)',P+'กห 0406/4220 ลง 25 พ.ย. 69','2026-11-25',dl],
- ['Q2','กห 0406/4220 (งวด 1 ครั้ง 4 - ไตรมาส 2 ส่วน ศม.)',P+'กห 0406/4220 ลง 25 พ.ย. 69','2026-11-25',dl],
- ['3757','กห 0406/3757 (งวด 1 ครั้ง 1 - ยุทธการ การฝึก และวิจัย)',P+'กห 0406/3757 ลง 26 ต.ค. 69 (อ้าง ยก.ทบ. กห 0403/13788)','2026-10-26',dl],
- ['3760','กห 0406/3760 (งวด 1 ครั้ง 1 - กิจการพลเรือน)',P+'กห 0406/3760 ลง 26 ต.ค. 69 (อ้าง กร.ทบ. กห 0405/3372)','2026-10-26',dl],
- ['3761','กห 0406/3761 (งวด 1 ครั้ง 2 - การศึกษาทั่วไป)',P+'กห 0406/3761 ลง 26 ต.ค. 69 (อ้าง ยศ.ทบ. กห 0461/4545)','2026-10-26',dl],
- ['3710','กห 0406/3710 (งวด 1 ครั้ง 1 - การเคลื่อนย้ายสนับสนุนฯ)',P+'กห 0406/3710 ลง 22 ต.ค. 69 (อ้าง ขส.ทบ. กห 0444/5697)','2026-10-22',dl],
- ['3806','กห 0406/3806 (ค้างเบิกปี 69 ครั้งที่ 7 - บุคลากรภาครัฐ)','สปช.ทบ. ที่ กห 0406/3806 ลง 28 ต.ค. 69 (อ้าง กพ.ทบ. กห 0401/3849, ยศ.ทบ. กห 0461/4516)','2026-10-28','ภายใน พ.ย. 69']];
- const I=[
- ['Q1-1','2.8(1)','Q1','นนส.ทบ. 1 ปี 6 เดือน เหล่า ม. (8 เดือน) รุ่นที่ 29','70 15 14 1 02 18 11 611210','A',[['b',30384],['c',800],['d',53310]]],
- ['Q1-2','2.25(1)','Q1','ชั้นนายพัน เหล่า ม. ปี 70','70 15 14 1 02 35 11 611210','A',[['a',8800],['b',7920],['c',1600],['d',1957290],['e',267400],['f',62800],['g',330400]]],
- ['Q1-3','2.25(4)','Q1','นายสิบอาวุโส เหล่า ม. รุ่นที่ 1 ปี 70','70 15 14 1 02 35 14 611210','A',[['a',9600],['b',8520],['c',1600],['d',1133620],['e',210000],['f',54800],['g',253440]]],
- ['Q2-1','2.8(2)','Q2','นนส.ทบ. 1 ปี 6 เดือน เหล่า ม. (8 เดือน) รุ่นที่ 30','70 15 14 1 02 18 12 611210','A',[['a',26800],['b',227664],['c',800],['d',892530],['g',491490]]],
- ['Q2-2','2.25(2)','Q2','ชั้นนายร้อย เหล่า ม. รุ่นที่ 70','70 15 14 1 02 35 12 611210','A',[['a',8400],['b',4560],['c',1600],['d',1152960],['e',270000],['f',27400],['g',279520]]],
- ['Q2-3','2.25(5)','Q2','นายสิบอาวุโส เหล่า ม. รุ่นที่ 2 ปี 70','70 15 14 1 02 35 15 611210','A',[['a',9600],['b',8520],['c',1600],['d',1309620],['e',198000],['f',54800],['g',253440]]],
- ['Q2-4','2.25(6)','Q2','นายสิบชั้นต้น เหล่า ม. รุ่นที่ 1 ปี 70','70 15 14 1 02 35 16 611210','A',[['a',6800],['b',1680],['c',1600],['d',885960],['e',126000],['f',32400],['g',136720]]],
- ['Q2-5','2.63','Q2','จัดการสาธิต บรรยายและการนำชมกิจการ','70 15 14 1 02 73 11 611210','A',[['e',244125],['g',142960]]],
- ['Q2-6','3.5(5)','Q2','จัดทำเอกสารวิวัฒนาการทางทหารม้า','70 15 14 1 03 15 15 611200','A',[['c',15055],['g',89696]],'งบงานฝึกอบรมพิเศษ'],
- ['3757-1','1.2','3757','รายการทดสอบอัตรา ทบ. (หน่วยเจ้าของ ศม.)','70 15 14 3 07 11 12 611200','A',[['งบรายจ่ายอื่น ๆ (900)',34824]],'กลุ่มงบงานด้านยุทธการ การฝึก และวิจัย'],
- ['3760-1','1.3.5','3760','ชุดปฏิบัติการกิจการพลเรือนเพื่อการช่วยเหลือประชาชน (ถือจ่าย 19-175)','70 11 13 1 01 13 15 611200','B',[['ค่าใช้สอยอื่น ๆ (340)',130000]],'กลุ่มงบงานกิจการพลเรือน'],
- ['3760-2','1.4.2','3760','อำนวยการ ติดตาม ประสานงานและประเมินผลงานกิจการพลเรือน','70 11 13 1 01 14 12 611200','B',[['ค่าใช้สอยอื่น ๆ (340)',39000]],'กลุ่มงบงานกิจการพลเรือน'],
- ['3761-1','2.4.1','3761','รายการดำเนินการศูนย์การศึกษาของ ทบ. (ถือจ่าย 19-175)','70 15 14 2 03 14 11 611200','A',[['งบรายจ่ายอื่น 900 (ศูนย์การศึกษา ศม.)',120000]],'กลุ่มงบงานการศึกษาทั่วไป'],
- ['3710-1','1.1','3710','สนับสนุนการฝึกอบรมและศึกษาประจำปี รร.ม.ศม. (ถือจ่าย 19-175)','70 15 14 1 05 11 11 611200','A',[['ค่าพาหนะ (เงินสด / เครดิต)',422240]],'งบงานการเคลื่อนย้ายสนับสนุนการฝึกอบรมและศึกษาทางทหาร'],
- ['3806-1','ลำดับ 8','3806','ค้างเบิกข้ามปี 69 ครั้งที่ 7 พนักงานราชการ ศม. 1 นาย (ยศ.ทบ. กห 0461/4516)','70 00 00 1 04 54 01 611200','C',[['ค่าตอบแทนพนักงานราชการ (งบบุคลากร)',973.33],['เงินสมทบกองทุนประกันสังคมฯ (ค่าใช้สอย)',83]],'แผนงานบุคลากรภาครัฐ (ค้างเบิกข้ามปี 69)']];
- return{orders:O.map(o=>({id:o[0],no:o[1],ref:o[2],date:o[3],dl:o[4]})),
-  items:I.map(i=>({id:i[0],no:i[1],o:i[2],name:i[3],code:i[4],gf:i[5],wg:i[7]||wg,subs:i[6].map(s=>({n:S[s[0]]||s[0],a:s[1]}))})),tx:[],gl:glSeed(),glc:glNames(),glm:glMapDef()};
-}
-// รองรับข้อมูลจากเวอร์ชันเดิม (R5) และเวอร์ชันนี้
-function norm(o){
- const g=c=>(c||'').startsWith('0200413')?'B':(c||'').startsWith('0200414')?'C':'A';
- return{orders:(o.orders||[]).map(x=>({id:x.id,no:x.no||x.orderNo,ref:x.ref||x.refDoc||'',date:x.date,dl:x.dl||x.deadline||''})),
-  items:(o.items||o.budgetItems||[]).map(x=>({id:x.id,no:x.no||x.itemNo,o:x.o||x.orderId,name:x.name,code:x.code||x.code16,gf:x.gf||g(x.gfmisCode),wg:x.wg||x.workGroup||'',subs:x.subs||x.subItems.map(s=>({n:s.name,a:Number(s.allocated)}))})),
-  tx:(o.tx||o.transactions||[]).map(t=>({id:t.id,itemId:t.itemId,docNo:t.docNo,date:t.date,sub:t.sub||t.subCategory,amount:Number(t.amount),note:t.note||'',status:t.status,gDoc:t.gDoc||t.gfmisDocNo||'',gDate:t.gDate||t.gfmisDate||'',officer:t.officer||'',dika:t.dika||'',btype:t.btype||'',wk:t.wk||'',src:t.src||'',batch:t.batch||''})),batches:o.batches||[],gl:Array.isArray(o.gl)?o.gl:glSeed(),glc:(o.glc&&typeof o.glc=='object')?o.glc:glNames(),glm:(o.glm&&typeof o.glm=='object')?o.glm:glMapDef()};
-}
-let st;
-function load(){try{const s=localStorage.getItem(KEY)||localStorage.getItem(OLD);if(s){const raw=JSON.parse(s),o=norm(raw);o.ts=raw.ts||0;if(o.orders.length||o.items.length)return o}}catch(e){console.error(e)}return seed()}
-function save(){st.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('บันทึกลงเบราว์เซอร์ไม่สำเร็จ',1)}
- if(dirH){clearTimeout(ft);ft=setTimeout(async()=>{ft=0;await fsWrite()},300)}}
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const r2=x=>Math.round(x*100)/100,sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0));
-const m=n=>Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
-const MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-const td=d=>{if(!d)return'-';const[y,mo,da]=d.split('-').map(Number);return y?`${da} ${MS[mo-1]} ${String(y+543).slice(-2)}`:d};
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const ord=id=>st.orders.find(o=>o.id==id),item=id=>st.items.find(i=>i.id==id);
-function toast(t,e){const d=document.createElement('div');d.textContent=t;if(e)d.className='e';$('toast').append(d);setTimeout(()=>d.remove(),4200)}
-function fin(it){const t=st.tx.filter(x=>x.itemId==it.id),al=sum(it.subs,s=>s.a),cm=sum(t.filter(x=>x.status=='PENDING_GFMIS'),x=>x.amount),db=sum(t.filter(x=>x.status=='DISBURSED'),x=>x.amount);return{al,cm,db,rem:r2(al-db),av:r2(al-db-cm)}}
-const bar=(x)=>{const w=v=>x.al?Math.min(100,v/x.al*100):0;return`<div class="pb"><i style="width:${w(x.db)}%;background:#059669"></i><i style="width:${w(x.cm)}%;background:#f59e0b"></i></div>`};
-function show(t){['g','m','t','o','w'].forEach(k=>{$('v-'+k).hidden=k!=t;$('t-'+k).classList.toggle('on',k==t)})}
-
+const KEY='SM_BUDGET_V2',OLD='CAVALRY_SM_2570_R6',$=id=>document.getElementById(id);
+const fm=n=>(+n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const today=()=>new Date().toISOString().slice(0,10);
+let qFn=null;function cf(m,f){qFn=f;$('qMsg').textContent=m;$('dQ').showModal()}
+let st={items:[],tx:[]},R='k',editId=null,payId=null;
+function norm(o){return{rcv:o.rcv||[],items:(o.items||[]).map(i=>({auto:!!i.auto,id:i.id||uid(),no:i.no||'',name:i.name||'',code:i.code||'',subs:(i.subs||[]).map(s=>({n:s.n||s.name,a:+s.a||+s.alloc||0}))})),
+ tx:(o.tx||[]).map(t=>({id:t.id||uid(),itemId:t.itemId,sub:t.sub,amount:+t.amount||0,docNo:t.docNo||'',date:t.date||'',note:t.note||'',status:(t.status==='DISBURSED'||t.status==='PAID')?'PAID':'PENDING',gDoc:t.gDoc||'',gDate:t.gDate||''}))}}
+function load(){try{const s=localStorage.getItem(KEY)||localStorage.getItem(OLD);if(s)st=norm(JSON.parse(s))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('บันทึกลงเบราว์เซอร์ไม่สำเร็จ')}}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+const alloc=i=>i.subs.reduce((a,s)=>a+s.a,0);
+const cut=(i,sub)=>st.tx.filter(t=>t.itemId===i.id&&(!sub||t.sub===sub)).reduce((a,t)=>a+t.amount,0);
+const paid=i=>st.tx.filter(t=>t.itemId===i.id&&t.status==='PAID').reduce((a,t)=>a+t.amount,0);
+const pend=i=>st.tx.filter(t=>t.itemId===i.id&&t.status==='PENDING').reduce((a,t)=>a+t.amount,0);
+const item=id=>st.items.find(i=>i.id===id);
+const kp=(l,v,c,s)=>`<div class="c"><div class="l">${l}</div><div class="v" style="color:${c||'inherit'}">${fm(v)}</div><div class="l">${s||''}</div></div>`;
+const prog=(a,b,c1,c2)=>{const p=x=>a?Math.min(100,x/a*100):0;return`<div class="pb"><i style="width:${p(b)}%;background:var(--ok)"></i><i style="width:${p(c1)}%;background:var(--wa)"></i></div>`};
+function role(r){R=r;$('r-k').className=r==='k'?'on':'';$('r-f').className=r==='f'?'on':'';render()}
 function render(){
- let A=0,C=0,D=0;st.items.forEach(i=>{const f=fin(i);A+=f.al;C+=f.cm;D+=f.db});A=r2(A);C=r2(C);D=r2(D);
- const pc=st.tx.filter(t=>t.status=='PENDING_GFMIS').length;
- $('k1').textContent=m(A);$('k1s').textContent=`${st.orders.length} คำสั่งจ่าย · ${st.items.length} รายการ`;
- $('k2').textContent=m(C);$('k2s').textContent=`${pc} รายการ`;
- $('k3').textContent=m(D);$('k3s').textContent=`ร้อยละ ${A?(D/A*100).toFixed(2):'0.00'} ของงบหลัก`;
- $('k4').textContent=m(A-D);$('k4s').textContent=`ตัดรอเบิกแล้ว คงตัดได้อีก ${m(A-D-C)}`;$('bp').textContent=pc;
- $('ov').innerHTML=st.orders.map(o=>{const its=st.items.filter(i=>i.o==o.id),f=its.map(fin),x={al:sum(f,y=>y.al),cm:sum(f,y=>y.cm),db:sum(f,y=>y.db)};
-  return`<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(o.no)}</span><b class="n">${m(x.al)}</b></div>${bar(x).replace('max-width:320px','')}</div>`}).join('')||'<div class="l">ยังไม่มีข้อมูล</div>';
- // filter
- const fo=$('fo'),cv=fo.value;fo.innerHTML='<option value="">ทุกคำสั่งจ่าย</option>'+st.orders.map(o=>`<option value="${esc(o.id)}">${esc(o.no)}</option>`).join('');fo.value=st.orders.some(o=>o.id==cv)?cv:'';
- $('ol').innerHTML=st.orders.map(o=>`<option value="${esc(o.no)}">`).join('');
- const q=$('q').value.toLowerCase().trim(),T=[0,0,0,0];
- $('mb').innerHTML=st.items.filter(i=>(!fo.value||i.o==fo.value)&&(!q||(i.name+i.code+i.no+(ord(i.o)||{}).no).toLowerCase().includes(q))).map(i=>{
-  const f=fin(i);T[0]+=f.al;T[1]+=f.cm;T[2]+=f.db;T[3]+=f.rem;
-  return`<tr><td style="white-space:nowrap"><b>${esc(i.no)}</b></td><td><b>${esc(i.name)}</b><br><code>${esc(i.code)}</code> <span class="l">${esc((ord(i.o)||{}).no)}</span>${bar(f)}</td>
-  <td class="n">${m(f.al)}</td><td class="n" style="color:#d97706">${m(f.cm)}</td><td class="n" style="color:#059669">${m(f.db)}</td><td class="n"><b>${m(f.rem)}</b></td>
-  <td style="white-space:nowrap"><button class="btn s ${f.av>0?'a':''}" onclick="openCut('${i.id}')">${f.av>0?'ผคง. ตัดงบ':'รายละเอียด'}</button> <button class="btn s" onclick="delItem('${i.id}')">ลบ</button></td></tr>`}).join('')||'<tr><td colspan="7" class="l" style="text-align:center">ไม่พบรายการ</td></tr>';
- [1,2,3,4].forEach(k=>$('f'+k).textContent=m(r2(T[k-1])));
- // tx
- const sf=$('fs').value;
- $('tb').innerHTML=[...st.tx].sort((a,b)=>(a.status=='PENDING_GFMIS'?0:1)-(b.status=='PENDING_GFMIS'?0:1)||(b.date||'').localeCompare(a.date||'')).filter(t=>{
-  if(sf&&t.status!=sf)return false;if(!q)return true;const i=item(t.itemId)||{};return(t.docNo+t.sub+t.gDoc+(t.dika||'')+(t.btype||'')+(i.name||'')+(i.code||'')).toLowerCase().includes(q)}).map(t=>{
-  const i=item(t.itemId)||{},p=t.status=='PENDING_GFMIS';
-  return`<tr><td><b>${esc(t.docNo)}</b><div class="l">${esc(t.note)}</div></td><td style="white-space:nowrap">${td(t.date)}</td><td>${esc(i.no)} ${esc(i.name)}<br><code>${esc(i.code)}</code></td><td>${esc(t.sub)}</td>
-  <td class="n"><b>${m(t.amount)}</b></td><td>${p?'<span class="tag pe">รอ ฝกง. เบิก GFMIS</span>':`<span class="tag ok">เบิกแล้ว</span><div class="l">เลขเบิก ${esc(t.gDoc)} (${td(t.gDate)})${t.dika?' · ฎีกา '+esc(t.dika):''}${t.btype?' · '+esc(t.btype):''}${t.wk?' · '+esc(t.wk):''}</div>`}</td>
-  <td style="white-space:nowrap">${p?`<button class="btn s p" onclick="openG('${t.id}')">เบิก GFMIS</button> <button class="btn s" onclick="txAct('${t.id}','cancel')">ยกเลิก</button>`:`<button class="btn s" onclick="txAct('${t.id}','revert')">ย้อนกลับ</button>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="l" style="text-align:center">ยังไม่มีรายการตัดงบ</td></tr>';
- // orders
- $('ob').innerHTML=st.orders.map(o=>{const its=st.items.filter(i=>i.o==o.id),f=its.map(fin);
-  return`<div class="c" style="margin:0"><b>${esc(o.no)}</b><div class="l">${esc(o.ref)} · รับ ${td(o.date)} · เบิก${esc(o.dl)}</div>
-  <div style="display:flex;justify-content:space-between;margin-top:8px"><span>${its.length} รายการ<br><b>${m(sum(f,y=>y.al))}</b></span><span class="n">เบิกแล้ว<br><b style="color:#059669">${m(sum(f,y=>y.db))}</b></span></div></div>`}).join('');
-}
+ st.items.filter(i=>i.auto).forEach(i=>i.subs.forEach(s=>s.a=cut(i,s.n)));
+ const A=st.items.reduce((a,i)=>a+alloc(i),0),C=st.tx.reduce((a,t)=>a+t.amount,0),P=st.items.reduce((a,i)=>a+paid(i),0),W=C-P;
+ $('kpi').innerHTML=R==='k'?kp('งบที่ได้รับทั้งหมด',A,'','รับเข้าส่วน ศม.')+kp('ตัดงบแล้ว (ส่ง ฝกง.)',C,'var(--wa)')+kp('งบคงเหลือ (ยังไม่ตัด)',A-C,'var(--ok)','พร้อมตัดงบ'):
+ kp('ตัดงบแล้ว รอเบิก',W,'var(--wa)',st.tx.filter(t=>t.status==='PENDING').length+' รายการ')+kp('เบิกจ่ายแล้ว',P,'var(--ok)')+kp('งบที่ตัดมาทั้งหมด',C,'','จาก คง.');
+ $('view').innerHTML=R==='k'?viewK():viewF()}
+function viewK(){
+ let rows=st.items.map(i=>{const a=alloc(i),c=cut(i);return`<tr><td>${esc(i.no)}</td><td>${esc(i.name)}<div class="l">${i.subs.map(s=>esc(s.n)+': '+fm(s.a)).join(' · ')}</div></td>
+ <td class="n">${fm(a)}</td><td class="n">${fm(c)}</td><td class="n ${a-c<-.005?'warn':''}">${fm(a-c)}${prog(a,paid(i),pend(i))}</td>
+ <td><button class="btn s" onclick="openItem('${i.id}')">แก้ไข</button> <button class="btn s d" onclick="delItem('${i.id}')">ลบ</button></td></tr>`}).join('');
+ const tx=st.tx.slice().reverse().map(t=>{const i=item(t.itemId)||{};return`<tr><td>${esc(t.date)}</td><td>${esc(t.docNo)}</td><td>${esc(i.name)} <span class="l">(${esc(t.sub)})</span></td><td class="n">${fm(t.amount)}</td>
+ <td><span class="tag ${t.status==='PAID'?'ok':'pe'}">${t.status==='PAID'?'เบิกแล้ว':'รอ ฝกง. เบิก'}</span></td><td>${t.status==='PENDING'?`<button class="btn s d" onclick="delTx('${t.id}')">ยกเลิก</button>`:''}</td></tr>`}).join('');
+ return`<div class="bar"><button class="btn p" onclick="openItem()">+ รับงบ</button><button class="btn a" onclick="openCut()">+ ตัดงบ</button><button class="btn p" onclick="openN()">นำเข้ารับงบ (NFMA46)</button></div>
+ <div class="c"><b>ทะเบียนคุมงบ</b> <span class="l">(เขียว = เบิกแล้ว, ส้ม = ตัดรอเบิก)</span><div class="tw"><table><thead><tr><th>ที่</th><th>รายการ</th><th class="n">ได้รับ</th><th class="n">ตัดแล้ว</th><th class="n">คงเหลือ</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan=6 class="hint">ยังไม่มีงบ กด “+ รับงบ” หรือ “กู้คืน / นำเข้าไฟล์เดิม”</td></tr>'}</tbody></table></div></div>
+ ${rcvCard()}<div class="c"><b>ประวัติการตัดงบ</b><div class="tw"><table><thead><tr><th>วันที่</th><th>เลขที่เอกสาร</th><th>รายการ</th><th class="n">จำนวน</th><th>สถานะ</th><th></th></tr></thead><tbody>${tx||'<tr><td colspan=6 class="hint">ยังไม่มีการตัดงบ</td></tr>'}</tbody></table></div></div>`}
+function viewF(){
+ const pe=st.tx.filter(t=>t.status==='PENDING'),pd=st.tx.filter(t=>t.status==='PAID').slice().reverse();
+ const r1=pe.map(t=>{const i=item(t.itemId)||{};return`<tr><td>${esc(t.date)}</td><td>${esc(t.docNo)}</td><td>${esc(i.name)} <span class="l">(${esc(t.sub)})</span>${t.note?`<div class="l">${esc(t.note)}</div>`:''}</td><td class="n">${fm(t.amount)}</td><td><button class="btn s p" onclick="openPay('${t.id}')">เบิกจ่าย</button> <button class="btn s d" onclick="delTx('${t.id}')">ลบ</button></td></tr>`}).join('');
+ const r2=pd.map(t=>{const i=item(t.itemId)||{};return`<tr><td>${esc(t.gDate)}</td><td>${esc(t.gDoc)}</td><td>${esc(i.name)} <span class="l">(${esc(t.sub)})</span>${t.note?`<div class="l">${esc(t.note)}</div>`:''}</td><td class="n">${fm(t.amount)}</td><td><button class="btn s" onclick="undoPay('${t.id}')">ย้อนกลับ</button></td></tr>`}).join('');
+ const r3=st.items.map(i=>{const c=cut(i);return`<tr><td>${esc(i.name)}</td><td class="n">${fm(c)}</td><td class="n">${fm(paid(i))}</td><td class="n ${pend(i)>0?'':''}">${fm(pend(i))}${prog(c,paid(i),pend(i))}</td></tr>`}).join('');
+ return`<div class="bar"><button class="btn p" onclick="openRecv()">+ บันทึกรับยอดตัดงบจาก คง.</button><button class="btn a" onclick="importGF()">นำเข้าเบิกจ่าย GFMIS พ.ย. 69</button><button class="btn p" onclick="openG()">นำเข้า PDF (Gemini AI)</button><button class="btn p" onclick="openN()">นำเข้ารับงบ (NFMA46)</button><button class="btn" onclick="openAI()">ตั้งค่า AI</button></div><div class="c"><b>รอเบิกจ่าย</b> <span class="l">(คง. ตัดงบแล้ว – ฝกง. เบิกได้ไม่เกินยอดที่ตัด)</span><div class="tw"><table><thead><tr><th>วันที่ตัด</th><th>เลขที่ตัดงบ</th><th>รายการ</th><th class="n">ยอดรอเบิก</th><th></th></tr></thead><tbody>${r1||'<tr><td colspan=5 class="hint">ไม่มีรายการรอเบิก</td></tr>'}</tbody></table></div></div>
+ <div class="c"><b>เบิกจ่ายแล้ว</b><div class="tw"><table><thead><tr><th>วันที่เบิก</th><th>เลขที่เบิก/จ่าย</th><th>รายการ</th><th class="n">จำนวน</th><th></th></tr></thead><tbody>${r2||'<tr><td colspan=5 class="hint">ยังไม่มีการเบิกจ่าย</td></tr>'}</tbody></table></div></div>
+ <div class="c"><b>สรุปคุมการเบิกรายรายการ</b><div class="tw"><table><thead><tr><th>รายการ</th><th class="n">ตัดมา</th><th class="n">เบิกแล้ว</th><th class="n">รอเบิก</th></tr></thead><tbody>${r3}</tbody></table></div></div>`}
+function openItem(id){editId=id||null;const i=id?item(id):null;$('dIt').textContent=i?'แก้ไขรายการงบ':'รับงบเข้า';
+ $('iNo').value=i?i.no:'';$('iName').value=i?i.name:'';$('iCode').value=i?i.code:'';
+ $('iSub').value=i?i.subs.map(s=>s.n).join(', '):'';$('iAmt').value=i&&i.subs.length===1?i.subs[0].a:'';
+ $('iAmt').disabled=!!(i&&i.subs.length>1);$('iAmt').placeholder=i&&i.subs.length>1?'หลายหมวด: ลบแล้วรับใหม่เพื่อแก้':'';$('dI').showModal()}
+function saveItem(){const n=$('iName').value.trim();if(!n)return toast('กรอกชื่อรายการ');const sub=$('iSub').value.trim()||'งบรวม',a=+$('iAmt').value||0;
+ if(editId){const i=item(editId);i.no=$('iNo').value;i.name=n;i.code=$('iCode').value;if(i.subs.length<=1)i.subs=[{n:sub,a:a}];
+  st.tx.forEach(t=>{if(t.itemId===i.id&&i.subs.length===1)t.sub=sub})}
+ else st.items.push({id:uid(),no:$('iNo').value,name:n,code:$('iCode').value,subs:[{n:sub,a:a}]});
+ save();$('dI').close();render();toast('บันทึกแล้ว')}
+function delItem(id){if(st.tx.some(t=>t.itemId===id))return toast('มีรายการตัดงบแล้ว ลบไม่ได้');cf('ลบรายการงบนี้?',()=>{st.items=st.items.filter(i=>i.id!==id);save();render()})}
+function openCut(){if(!st.items.length)return toast('ต้องรับงบก่อน');$('cItem').innerHTML=st.items.map(i=>`<option value="${i.id}">${esc((i.no?i.no+' ':'')+i.name)}</option>`).join('');
+ $('cAmt').value='';$('cDoc').value='';$('cNote').value='';$('cDate').value=today();fillSubs();$('dC').showModal()}
+function fillSubs(){const i=item($('cItem').value);$('cSub').innerHTML=i.subs.map(s=>`<option>${esc(s.n)}</option>`).join('');showRem()}
+function showRem(){const i=item($('cItem').value),s=i.subs.find(x=>x.n===$('cSub').value);$('cRem').textContent='คงเหลือตัดได้: '+fm(s.a-cut(i,s.n))+' บาท'}
+function saveCut(){const i=item($('cItem').value),sn=$('cSub').value,s=i.subs.find(x=>x.n===sn),a=+$('cAmt').value;
+ if(!(a>0))return toast('กรอกจำนวนเงิน');if(a>s.a-cut(i,sn)+.005)return toast('เกินงบคงเหลือของหมวดนี้');
+ st.tx.push({id:uid(),itemId:i.id,sub:sn,amount:a,docNo:$('cDoc').value,date:$('cDate').value,note:$('cNote').value,status:'PENDING',gDoc:'',gDate:''});
+ save();$('dC').close();render();toast('ตัดงบแล้ว ส่ง ฝกง. เบิก')}
+function openRecv(){$('rList').innerHTML=st.items.map(i=>`<option value="${esc(i.name)}">`).join('');['rName','rSub','rAmt','rDoc','rNote'].forEach(k=>$(k).value='');$('rDate').value=today();$('dR').showModal()}
+function saveRecv(){const n=$('rName').value.trim(),sn=$('rSub').value.trim()||'งบรวม',a=+$('rAmt').value;if(!n)return toast('กรอกชื่อรายการ');if(!(a>0))return toast('กรอกจำนวนเงิน');
+ let i=st.items.find(x=>x.name===n);if(!i){i={id:uid(),no:'',name:n,code:'',auto:true,subs:[]};st.items.push(i)}
+ let s=i.subs.find(x=>x.n===sn);if(!s){s={n:sn,a:0};i.subs.push(s);}
+ const over=!i.auto&&a>s.a-cut(i,sn)+.005;
+ st.tx.push({id:uid(),itemId:i.id,sub:sn,amount:a,docNo:$('rDoc').value,date:$('rDate').value,note:$('rNote').value,status:'PENDING',gDoc:'',gDate:''});
+ save();$('dR').close();render();toast(over?'บันทึกแล้ว แต่ยอดเกินงบคงเหลือตามทะเบียน โปรดตรวจสอบ':'บันทึกแล้ว รอเบิกจ่าย')}
+function importGF(){
+ const D=[['01.11','01.11','3600002448','P700000018','02004132001','002000000',1081440],['01.11','01.11','3600002449','P700000019','02004132001','002000000',222816],['01.11','01.11','3600002450','P700000017','02004132001','002000000',40430],['02.11','02.11','3600002474','P700000013','02004090004','005000030',41400],['02.11','02.11','3600002476','P700000014','90909440023','000974',10000],['02.11','02.11','3600002477','P700000016','90909620002','000972',9900],['02.11','02.11','3600002478','P700000015','90909440023','000973',1880],['09.11','09.11','3600003142','P700000020','90909620002','000972',40580],['09.11','09.11','3600003144','P700000021','90909440023','000973',660],['10.11','10.11','3600003541','P700000022','02004132001','002000000',918240],['11.11','11.11','3600003554','P700000023','90909620002','000972',74006],['11.11','11.11','3600003555','P700000024','90909440023','000973',1420],['12.11','20.11','3600003794','P700000025','02004140003','001000000',390820],['12.11','20.11','3600003795','P700000026','02004140003','001000000',14290],['12.11','20.11','3600003796','P700000027','02004142003','002000000',20097],['17.11','21.11','3600004536','P700000030','02004132001','002000000',133400],['19.11','19.11','3600005181','P700000033','90909620002','000972',20691.75],['19.11','19.11','3600005184','P700000034','90909440023','000973',330],['20.11','20.11','3600005377','P700000035','02004132001','002000000',977280],['20.11','20.11','3600005424','P700000036','90909620002','000972',109200],['23.11','23.11','3600005780','P700000037','02004132001','002000000',3840],['23.11','23.11','3600005781','P700000038','02004132001','002000000',3360],['23.11','23.11','3600005782','P700000039','02004132001','002000000',9984],['23.11','23.11','3600005783','P700000040','02004132001','002000000',7920]].map(a=>({r:a[0],p:a[1],d:a[2],f:a[3],c:a[4],c2:a[5],g:a[6],t:(a[2]=='3600003794'||a[2]=='3600003795'||a[2]=='3600004536')?'K0':'KL'}));
+ D.push({r:'15.11',p:'15.11',d:'3100007329',f:'P700000028',c:'02004132001',c2:'002000000',g:18874.8,t:'KC',n:'จ่ายตรงผู้ขาย: บริษัท โทรคมนาคมแห่งชาติ จำกัด (มหาชน) · หัก ณ ที่จ่าย 176.40 · ค่าธรรมเนียม 12.00 · สุทธิ 18,686.40'});
+ D.push({r:'15.11',p:'15.11',d:'3100007330',f:'P700000029',c:'02004132001',c2:'002000000',g:1345,t:'KC',n:'จ่ายตรงผู้ขาย: บริษัท ไปรษณีย์ไทย จำกัด · หัก ณ ที่จ่าย 13.45 · ค่าธรรมเนียม 12.00 · สุทธิ 1,319.55'});
+ const have=new Set(st.tx.map(t=>t.gDoc)),nw=D.filter(x=>!have.has(x.t+' '+x.d)),tot=nw.reduce((a,x)=>a+x.g,0);
+ if(!nw.length)return toast('รายการ GFMIS เดือน พ.ย. 69 นำเข้าไว้แล้ว');
+ cf('นำเข้ารายการเบิกจ่าย GFMIS พ.ย. 69 จำนวน '+nw.length+' รายการ ยอดรวม '+fm(tot)+' บาท (ยอดขอเบิก ก่อนหักภาษี/ค่าธรรมเนียม) ?',()=>{
+ const iso=s=>'2026-'+s.slice(3,5)+'-'+s.slice(0,2);
+ nw.forEach(x=>{const nm='รหัสงบ '+x.c+' / '+x.c2;let i=st.items.find(k=>k.name===nm);if(!i){i={id:uid(),no:'',name:nm,code:x.c+x.c2,auto:true,subs:[{n:'เบิกจ่าย GFMIS',a:0}]};st.items.push(i)}
+  st.tx.push({id:uid(),itemId:i.id,sub:i.subs[0].n,amount:x.g,docNo:x.f,date:iso(x.r),note:x.n||('อ้างอิง '+x.f+' · วันที่ผ่านรายการ '+iso(x.p)),status:'PAID',gDoc:x.t+' '+x.d,gDate:iso(x.p)})});
+ save();render();toast('นำเข้า '+nw.length+' รายการ ยอดรวม '+fm(tot)+' บาท')
+})}
+function delTx(id){cf('ยกเลิกการตัดงบนี้?',()=>{st.tx=st.tx.filter(t=>t.id!==id);save();render()})}
+function openPay(id){payId=id;const t=st.tx.find(x=>x.id===id),i=item(t.itemId)||{};$('pInfo').textContent=(i.name||'')+' ('+t.sub+') · ยอดรอเบิก '+fm(t.amount)+' บาท';
+ $('pAmt').value=t.amount;$('pDate').value=today();$('pDoc').value='';$('dP').showModal()}
+function savePay(){const t=st.tx.find(x=>x.id===payId),a=+$('pAmt').value;if(!(a>0))return toast('กรอกจำนวนเงิน');if(a>t.amount+.005)return toast('เบิกเกินยอดที่ตัดไม่ได้');
+ if(!$('pDoc').value.trim())return toast('กรอกเลขที่เอกสารเบิก');
+ if(a<t.amount-.005){st.tx.push({...t,id:uid(),amount:t.amount-a});t.amount=a}
+ t.status='PAID';t.gDoc=$('pDoc').value.trim();t.gDate=$('pDate').value;save();$('dP').close();render();toast('บันทึกเบิกจ่ายแล้ว')}
+function undoPay(id){cf('ย้อนกลับเป็นรอเบิก?',()=>{const t=st.tx.find(x=>x.id===id);t.status='PENDING';t.gDoc='';t.gDate='';save();render()})}
+function exportX(){if(!window.XLSX)return toast('โหลดตัวส่งออกไม่ได้');const wb=XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(st.items.map(i=>({ที่:i.no,รายการ:i.name,ได้รับ:alloc(i),ตัดแล้ว:cut(i),เบิกแล้ว:paid(i),รอเบิก:pend(i),คงเหลือ:alloc(i)-cut(i)}))),'ทะเบียนคุมงบ');
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(st.tx.map(t=>({วันที่ตัด:t.date,เลขที่ตัดงบ:t.docNo,รายการ:(item(t.itemId)||{}).name,หมวด:t.sub,จำนวน:t.amount,สถานะ:t.status==='PAID'?'เบิกแล้ว':'รอเบิก',เลขที่เบิก:t.gDoc,วันที่เบิก:t.gDate}))),'ตัดงบ-เบิกจ่าย');
+ XLSX.writeFile(wb,'budget-'+today()+'.xlsx')}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));a.download='budget-backup-'+today()+'.json';a.click()}
+function restore(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=norm(JSON.parse(r.result));if(!o.items.length&&!o.tx.length)throw 0;st=o;save();render();toast('นำเข้าแล้ว')}catch(e){toast('ไฟล์ไม่ถูกต้อง')}};r.readAsText(f);el.value=''}
+function resetAll(){cf('ล้างข้อมูลทั้งหมด? ข้อมูลจะหายถาวร',()=>{st={items:[],tx:[]};save();render()})}
 
-function openCut(id){const i=item(id);if(!i)return;const f=fin(i);$('cid').value=id;$('ct').textContent=`${i.no} ${i.name}`;
- const g=GF[i.gf]||GF.A;$('ci').innerHTML=`${esc((ord(i.o)||{}).no)}<br>รหัส 16 หลัก: <code>${esc(i.code)}</code> · GFMIS ${g[0]} · แหล่งเงิน ${g[1]} · กิจกรรมหลัก ${g[2]}`;
- $('csub').innerHTML='';let any=0;
- $('cs').innerHTML=i.subs.map(s=>{const u=sum(st.tx.filter(t=>t.itemId==id&&t.sub==s.n),t=>t.amount),r=r2(s.a-u);
-  if(r>0){any=1;const o=document.createElement('option');o.value=s.n;o.dataset.max=r;o.textContent=`${s.n} (เหลือ ${m(r)})`;$('csub').append(o)}
-  return`<tr><td>${esc(s.n)}</td><td class="n">${m(s.a)}</td><td class="n">${m(u)}</td><td class="n"><b>${m(r)}</b></td></tr>`}).join('');
- $('cf').hidden=!any;if(any){$('cdoc').value='ผคง.ศม. 0461.2/'+(st.tx.length+1);$('cdate').value=today();$('cnote').value='';cmax()}
- $('dC').showModal()}
-function cmax(){const o=$('csub').selectedOptions[0];if(!o)return;$('camt').max=o.dataset.max;$('camt').value=o.dataset.max;$('cmx').textContent=`ตัดได้สูงสุด ${m(o.dataset.max)} บาท`}
-function subCut(e){e.preventDefault();const o=$('csub').selectedOptions[0],mx=Number(o.dataset.max),a=r2(parseFloat($('camt').value));
- if(!(a>0)||a>mx+.001)return toast(`จำนวนเงินต้องมากกว่า 0 และไม่เกิน ${m(mx)} บาท`,1);
- st.tx.push({id:'TX-'+Date.now(),itemId:$('cid').value,docNo:$('cdoc').value.trim(),date:$('cdate').value,sub:o.value,amount:a,note:$('cnote').value.trim()||`ผคง.ศม. ตัดงบ ${o.value} ส่งเบิก`,status:'PENDING_GFMIS',gDoc:'',gDate:'',officer:''});
- save();$('dC').close();render();show('t');toast(`ตัดงบ ${m(a)} บาท ส่งให้ ฝกง.ศม. แล้ว`)}
-function openG(id){const t=st.tx.find(x=>x.id==id),i=item(t.itemId)||{};$('gid').value=id;
- $('gi').innerHTML=`${esc(t.docNo)}<br>${esc(i.no)} ${esc(i.name)}<br>หมวด: ${esc(t.sub)}<br><b style="color:#059669;font-size:1.1rem">${m(t.amount)} บาท</b>`;
- $('gdoc').value='';$('gdika').value='';$('gbt').value='';$('gdate').value=today();$('dG').showModal()}
-function subG(e){e.preventDefault();const t=st.tx.find(x=>x.id==$('gid').value);if(!t)return;
- Object.assign(t,{status:'DISBURSED',gDoc:$('gdoc').value.trim(),gDate:$('gdate').value,officer:$('goff').value.trim(),dika:$('gdika').value.trim(),btype:$('gbt').value.trim(),wk:isoWk($('gdate').value),src:'manual'});
- save();$('dG').close();render();toast(`เบิกจ่าย GFMIS สำเร็จ ตัดยอด ${m(t.amount)} บาท ออกจากงบหลักแล้ว`)}
-function txAct(id,a){const t=st.tx.find(x=>x.id==id);if(!t)return;
- if(a=='cancel'){if(!confirm('ยกเลิกรายการตัดงบนี้ (คืนยอดให้ตัดใหม่ได้)?'))return;st.tx=st.tx.filter(x=>x.id!=id)}
- else if(String(t.docNo).startsWith('เบิกตรง')){if(!confirm('ลบรายการเบิกตรงนี้ (คืนยอดให้งบหลัก)?'))return;st.tx=st.tx.filter(x=>x.id!=id)}
- else{if(!confirm('ย้อนกลับการเบิกจ่าย GFMIS เป็นสถานะรอเบิก?'))return;Object.assign(t,{status:'PENDING_GFMIS',gDoc:'',gDate:'',officer:'',dika:'',btype:'',wk:'',src:'',batch:''})}
- save();render()}
-function delItem(id){if(st.tx.some(t=>t.itemId==id))return toast('ลบไม่ได้ เพราะมีรายการตัดงบ/เบิกจ่ายแล้ว (ยกเลิกรายการก่อน)',1);
- if(!confirm('ลบรายการงบนี้?'))return;const i=item(id);st.items=st.items.filter(x=>x.id!=id);
- if(i&&!st.items.some(x=>x.o==i.o))st.orders=st.orders.filter(o=>o.id!=i.o);save();render()}
-function openRecv(){$('rdate').value=today();$('dR').showModal()}
-function subR(e){e.preventDefault();
- const subs=$('rsub').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const k=l.match(/^(.+?)\s*[:=\t]\s*([\d,]+(?:\.\d+)?)$/);return k?{n:k[1].trim(),a:r2(parseFloat(k[2].replace(/,/g,'')))}:null});
- if(!subs.length||subs.some(s=>!s||!(s.a>0)))return toast('รูปแบบหมวดย่อยไม่ถูกต้อง ใช้ "ชื่อหมวด: จำนวนเงิน" บรรทัดละหมวด',1);
- const code=$('rcode').value.trim();if(st.items.some(i=>i.code==code)&&!confirm('รหัสงบประมาณนี้มีอยู่แล้ว ต้องการเพิ่มซ้ำหรือไม่?'))return;
- const no=$('rno').value.trim();let o=st.orders.find(x=>x.no==no);
- if(!o){o={id:'ORD-'+Date.now(),no,ref:$('rref').value.trim(),date:$('rdate').value,dl:$('rdl').value.trim()};st.orders.push(o)}
- st.items.push({id:'IT-'+Date.now(),no:$('rit').value.trim(),o:o.id,name:$('rname').value.trim(),code,gf:$('rgf').value,wg:$('rwg').value.trim(),subs});
- save();$('dR').close();e.target.reset();render();show('m');toast(`บันทึกงบ ${m(sum(subs,s=>s.a))} บาท เข้าส่วน ศม. แล้ว`)}
-
-function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-const csv=rows=>'\ufeff'+rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
-function exportCSV(k){const d=today();
- if(k=='master')dl(`ทะเบียนคุมงบ_ศม_${d}.csv`,csv([['ข้อ','รายการ','รหัส 16 หลัก','คำสั่งจ่าย','งบ','ตัดรอเบิก','เบิกแล้ว','คงเหลือสุทธิ']].concat(st.items.map(i=>{const f=fin(i);return[i.no,i.name,i.code,(ord(i.o)||{}).no,f.al,f.cm,f.db,f.rem]}))),'text/csv');
- else dl(`รายการตัดงบเบิกจ่าย_ศม_${d}.csv`,csv([['เอกสารตัดงบ','วันที่','ข้อ','รายการ','รหัส 16 หลัก','หมวด','จำนวนเงิน','สถานะ','หมายเลขเบิก (GFMIS)','วันที่ GFMIS','ผู้ดำเนินการ','เลขที่ฎีกาเบิก','ประเภทงบประมาณ','รอบสัปดาห์']].concat(st.tx.map(t=>{const i=item(t.itemId)||{};return[t.docNo,t.date,i.no,i.name,i.code,t.sub,t.amount,t.status=='DISBURSED'?'เบิกแล้ว':'รอเบิก',t.gDoc,t.gDate,t.officer,t.dika||'',t.btype||'',t.wk||'']}))),'text/csv')}
-function backup(){dl(`สำรองข้อมูล_ศม_${today()}.json`,JSON.stringify(st,null,1),'application/json')}
-function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=norm(JSON.parse(r.result));if(!o.orders.length&&!o.items.length)throw 0;
- if(!confirm('แทนที่ข้อมูลปัจจุบันด้วยไฟล์สำรองนี้?'))return;snap('pre-restore');st=o;save();render();toast('กู้คืนข้อมูลเรียบร้อย')}catch(e){toast('ไฟล์สำรองไม่ถูกต้อง',1)}inp.value=''};r.readAsText(f)}
-function resetAll(){if(!confirm('รีเซ็ตเป็นข้อมูลตั้งต้นตามคำสั่งจ่าย? รายการตัดงบ/เบิกจ่ายที่บันทึกไว้จะหายทั้งหมด (แนะนำให้กด "สำรองข้อมูล" ก่อน)'))return;snap('pre-reset');st=seed();save();render();toast('รีเซ็ตข้อมูลแล้ว')}
-// ===== Gemini AI: อ่าน PDF แล้วกลั่นข้อมูลเป็น JSON =====
-const AIK='SM_GEMINI_CFG',DM='gemini-2.5-flash',DM2='gemini-3.1-pro-preview';
-function aiCfg(){try{return Object.assign({key:'',model:DM,model2:DM2},JSON.parse(localStorage.getItem(AIK)||'{}'))}catch(e){return{key:'',model:DM,model2:DM2}}}
-function openAI(){const c=aiCfg();$('aik').value=c.key;$('aim').value=c.model;$('aim2').value=c.model2||DM2;$('dA').showModal()}
-function subAI(e){e.preventDefault();try{localStorage.setItem(AIK,JSON.stringify({key:$('aik').value.trim(),model:$('aim').value.trim()||DM,model2:$('aim2').value.trim()||DM2}))}catch(x){}$('dA').close();toast('บันทึกการตั้งค่า AI แล้ว')}
-function openPdf(){if(!aiCfg().key){toast('กรุณาใส่ Gemini API Key ก่อน',1);return openAI()}
- $('pf').value='';$('pjs').value='';$('pst').textContent='';pre();$('dP').showModal()}
-const PROMPT=sc=>`คุณคือผู้ช่วยฝ่ายการเงินราชการ อ่านเอกสารคำสั่งจ่าย/หนังสืออนุมัติงบประมาณ (PDF) ที่แนบ แล้วกลั่นเฉพาะรายการงบประมาณของ "${sc||'ศูนย์การทหารม้า (ศม.) หน่วยถือจ่าย 19-175'}" เท่านั้น
-ตอบเป็น JSON อย่างเดียว ตามโครงสร้าง:
-{"orders":[{"no":"เลขที่คำสั่งจ่าย เช่น กห 0406/4220 (งวด 1 ครั้ง 4 - ไตรมาส 1 ส่วน ศม.)","ref":"หนังสืออ้างอิง/วันที่ลงหนังสือ","date":"YYYY-MM-DD (ค.ศ.)","dl":"กำหนดเบิกจ่าย เช่น ภายใน มี.ค. 70","items":[{"no":"ข้อ/ลำดับ","name":"ชื่อหลักสูตรหรือรายการ","code":"รหัสงบประมาณ 16 หลัก คั่นช่องว่างตามเอกสาร เช่น 70 15 14 1 02 35 11 611210","gf":"A=ฝึกอบรม/ยุทธการ/การศึกษา (แหล่งเงิน 7011500), B=กิจการพลเรือน (7011220), C=บุคลากรภาครัฐ/ค้างเบิก (7011150)","wg":"กลุ่มงบงาน","subs":[{"n":"ชื่อหมวดรายจ่ายย่อย","a":0}]}]}]}
-กฎ: แปลงปี พ.ศ. เป็น ค.ศ. · ตัวเลขเงินไม่ต้องมีเครื่องหมายจุลภาค · ห้ามเดาหรือเติมข้อมูลที่ไม่มีในเอกสาร (ไม่แน่ใจให้เว้นว่าง) · ผลรวมของ subs ต้องเท่ากับยอดของรายการนั้นในเอกสาร · ถ้าไม่พบรายการของหน่วยนี้ให้ตอบ {"orders":[]}`;
+const AIK='SM_GEMINI_CFG';let gRows=[];
+function cfg(){try{return Object.assign({key:'',m1:'gemini-2.5-flash',m2:''},JSON.parse(localStorage.getItem(AIK)||'{}'))}catch(e){return{key:'',m1:'gemini-2.5-flash',m2:''}}}
+function openAI(){const c=cfg();$('aK').value=c.key;$('aM1').value=c.m1;$('aM2').value=c.m2;$('dA').showModal()}
+function saveAI(){try{localStorage.setItem(AIK,JSON.stringify({key:$('aK').value.trim(),m1:$('aM1').value.trim()||'gemini-2.5-flash',m2:$('aM2').value.trim()}))}catch(e){}$('dA').close();toast('บันทึกการตั้งค่าแล้ว')}
+function openG(){if(!cfg().key){toast('ตั้งค่า API Key ก่อน');return openAI()}gRows=[];$('gTb').innerHTML='';$('gSum').style.display='none';$('gSt').textContent='';$('gF').value='';$('dG').showModal()}
+const PROMPT=`คุณคือผู้ช่วยอ่านรายงาน GFMIS "รายงานสรุปรายการเบิกจ่ายของหน่วยงาน" (NAP_RPTW01) ที่แนบเป็น PDF อ่านทุกหน้าและทุกแถวอย่างละเอียด ห้ามข้าม ห้ามเดา ห้ามสร้างข้อมูลที่ไม่มีในเอกสาร
+ตอบเป็น JSON เท่านั้น รูปแบบ: {"caseType":"จ่ายผ่านส่วนราชการ หรือ จ่ายตรงผู้ขาย","rows":[{"recDate":"dd.mm.yyyy ตามที่พิมพ์","postDate":"dd.mm.yyyy","type":"ประเภท เช่น KL KC K0","doc":"เลขที่เอกสาร","ref":"การอ้างอิง เช่น P700000018","vendor":"ชื่อผู้ขาย","code1":"รหัสงบประมาณบรรทัดแรก 11 หลัก","code2":"รหัสงบประมาณบรรทัดที่สอง","gross":จำนวนเงินขอเบิก,"wht":ภาษีหัก ณ ที่จ่าย,"fine":ค่าปรับ,"fee":ค่าธรรมเนียม,"net":จำนวนเงินสุทธิ}],"totalGross":ผลรวมจำนวนเงินขอเบิกท้ายรายงาน,"totalNet":ผลรวมจำนวนเงินสุทธิท้ายรายงาน,"reportCount":จำนวนรายการที่รายงานระบุ หรือ null}
+ตัวเลขเป็น number ไม่มีเครื่องหมายจุลภาค คงเครื่องหมายลบตามที่พิมพ์ ชื่อผู้ขายที่ขึ้นบรรทัดใหม่ให้ต่อกัน ถ้าไม่มีให้เป็น ""`;
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
-async function runAI(){
- const fs=[...$('pf').files];if(!fs.length)return toast('เลือกไฟล์ PDF ก่อน',1);
- if(fs.reduce((s,f)=>s+f.size,0)>15e6)return toast('ไฟล์รวมใหญ่เกิน 15 MB ให้แบ่งนำเข้าทีละไฟล์',1);
- const c=aiCfg();$('pgo').disabled=true;$('pst').textContent='กำลังส่งให้ Gemini อ่านและกลั่นข้อมูล...';
- try{
-  const parts=[];for(const f of fs)parts.push({inline_data:{mime_type:'application/pdf',data:await b64(f)}});
-  parts.push({text:PROMPT($('pscope').value.trim())});
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',temperature:0}})});
-  const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
-  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,'').trim();
-  if(!t)throw new Error('Gemini ไม่ส่งข้อมูลกลับ');
-  $('pjs').value=JSON.stringify(JSON.parse(t),null,1);$('pst').textContent='อ่านเสร็จ กรุณาตรวจสอบตัวเลขกับเอกสารต้นฉบับก่อนนำเข้า';pre();
- }catch(e){$('pst').textContent='ผิดพลาด: '+e.message;toast('อ่าน PDF ไม่สำเร็จ',1)}
- $('pgo').disabled=false}
-function pdata(){const o=JSON.parse($('pjs').value);if(!Array.isArray(o.orders))throw new Error('ไม่พบ orders');return o}
-function pre(){
- if(!$('pjs').value.trim()){$('psum').innerHTML='';$('pbtn').disabled=true;return}
- try{const o=pdata();let n=0;
-  const h=o.orders.map(r=>{const its=r.items||[],t=sum(its,i=>sum(i.subs||[],s=>Number(s.a)||0));n+=its.length;
-   return`<tr><td>${esc(r.no)}</td><td>${esc(r.date)}</td><td class="n">${its.length}</td><td class="n">${m(t)}</td></tr>`}).join('');
-  $('psum').innerHTML=`<table><thead><tr><th>คำสั่งจ่าย</th><th>วันที่</th><th class="n">รายการ</th><th class="n">รวม (บาท)</th></tr></thead><tbody>${h||'<tr><td colspan="4" class="l">ไม่พบรายการ</td></tr>'}</tbody></table>`;$('pbtn').disabled=!n;
- }catch(e){$('psum').textContent='JSON ไม่ถูกต้อง: '+e.message;$('pbtn').disabled=true}}
-function doImport(e){e.preventDefault();let o;try{o=pdata()}catch(x){return toast('JSON ไม่ถูกต้อง',1)}
- let ad=0,sk=0,bad=0,k=0;
- for(const r of o.orders){if(!r.no||!Array.isArray(r.items))continue;let od=st.orders.find(x=>x.no==r.no);
-  for(const i of r.items){
-   const subs=(i.subs||[]).map(s=>({n:String(s.n||'').trim(),a:r2(Number(s.a))})).filter(s=>s.n&&s.a>0);
-   if(!i.code||!i.name||!subs.length){bad++;continue}
-   if(od&&st.items.some(x=>x.o==od.id&&x.code==i.code)){sk++;continue}
-   if(!od){od={id:'ORD-'+Date.now()+'-'+(k++),no:String(r.no),ref:r.ref||'',date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:today(),dl:r.dl||''};st.orders.push(od)}
-   st.items.push({id:'IT-'+Date.now()+'-'+(k++),no:String(i.no||''),o:od.id,name:String(i.name),code:String(i.code),gf:GF[i.gf]?i.gf:'A',wg:i.wg||'',subs});ad++}}
- save();$('dP').close();render();show('m');toast(`นำเข้า ${ad} รายการ · ข้ามรายการซ้ำ ${sk} · ข้อมูลไม่ครบ ${bad}`,ad?0:1)}
+async function gem(model,data,pr){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg().key},body:JSON.stringify({contents:[{parts:[{inlineData:{mimeType:'application/pdf',data}},{text:pr||PROMPT}]}],generationConfig:{temperature:0,responseMimeType:'application/json'}})});
+ const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+ const tx=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');return JSON.parse(tx.replace(/```json|```/g,'').trim())}
+const num=v=>Number(String(v??0).replace(/,/g,''))||0,k2=x=>(x.type||'')+' '+(x.doc||'');
+async function runAI(){const fs=[...$('gF').files];if(!fs.length)return toast('เลือกไฟล์ PDF ก่อน');const c=cfg();gRows=[];const notes=[];$('gGo').disabled=true;
+ try{for(const f of fs){$('gSt').textContent='กำลังอ่าน '+f.name+' ...';const d=await b64(f);let r1=await gem(c.m1,d),r2=null;
+  if(c.m2){$('gSt').textContent='ตรวจซ้ำ '+f.name+' ...';try{r2=await gem(c.m2,d)}catch(e){notes.push(f.name+': ตรวจซ้ำไม่สำเร็จ ('+e.message+')')}}
+  const rows=(r1.rows||[]).map(x=>({...x,gross:num(x.gross),wht:num(x.wht),fine:num(x.fine),fee:num(x.fee),net:num(x.net),f:f.name,case:r1.caseType||'',err:[]}));
+  const sg=rows.reduce((a,x)=>a+x.gross,0),sn=rows.reduce((a,x)=>a+x.net,0);
+  if(r1.totalGross!=null&&Math.abs(sg-num(r1.totalGross))>.01)notes.push(f.name+': ผลรวมยอดขอเบิกที่อ่านได้ '+fm(sg)+' ไม่ตรงรายงาน '+fm(num(r1.totalGross)));
+  if(r1.totalNet!=null&&Math.abs(sn-num(r1.totalNet))>.01)notes.push(f.name+': ผลรวมสุทธิที่อ่านได้ '+fm(sn)+' ไม่ตรงรายงาน '+fm(num(r1.totalNet)));
+  if(r1.reportCount&&r1.reportCount!==rows.length)notes.push(f.name+': รายงานระบุ '+r1.reportCount+' รายการ แต่อ่านได้ '+rows.length+' (อาจรวมรายงานอีกไฟล์)');
+  if(r2){const m=new Map((r2.rows||[]).map(x=>[k2(x),num(x.gross)]));rows.forEach(x=>{if(!m.has(k2(x)))x.err.push('โมเดลตรวจซ้ำไม่พบรายการนี้');else if(Math.abs(m.get(k2(x))-x.gross)>.005)x.err.push('ยอดไม่ตรงกับโมเดลตรวจซ้ำ ('+fm(m.get(k2(x)))+')')});
+   const mine=new Set(rows.map(k2));(r2.rows||[]).forEach(x=>{if(!mine.has(k2(x)))notes.push(f.name+': โมเดลตรวจซ้ำพบรายการที่โมเดลหลักไม่พบ '+k2(x))})}
+  gRows.push(...rows)}
+ }catch(e){notes.push('ผิดพลาด: '+e.message+(/Failed to fetch/.test(e.message)?' (ต้องเปิดไฟล์นี้จากเครื่องและต่ออินเทอร์เน็ต)':''))}
+ const have=new Set(st.tx.map(t=>t.gDoc)),seen=new Set();
+ gRows.forEach(x=>{const k=k2(x);if(!x.doc)x.err.push('ไม่พบเลขที่เอกสาร');if(!x.code1)x.err.push('ไม่พบรหัสงบ');if(Math.abs(x.gross+x.wht+x.fine+x.fee-x.net)>.01)x.err.push('ยอดสุทธิไม่ตรงสูตร (ขอเบิก+ภาษี+ปรับ+ธรรมเนียม)');
+  x.dup=have.has(k)||seen.has(k);seen.add(k);x.on=!x.err.length&&!x.dup});
+ $('gGo').disabled=false;$('gSt').textContent='เสร็จแล้ว';drawG(notes)}
+const dIso=s=>{const m=/(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s||'');return m?(+m[3]-543)+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):today()};
+function drawG(notes){const sel=gRows.filter(x=>x.on);$('gSum').style.display='block';
+ $('gSum').innerHTML='อ่านได้ <b>'+gRows.length+'</b> รายการ ยอดขอเบิกรวม <b>'+fm(gRows.reduce((a,x)=>a+x.gross,0))+'</b> บาท · เลือกบันทึก <b>'+sel.length+'</b> รายการ ('+fm(sel.reduce((a,x)=>a+x.gross,0))+' บาท)'+notes.map(n=>'<div class="warn">⚠ '+esc(n)+'</div>').join('');
+ $('gTb').innerHTML=gRows.map((x,i)=>`<tr><td><input type="checkbox" ${x.on?'checked':''} onchange="gRows[${i}].on=this.checked;drawG([])" style="width:auto"></td><td>${esc(dIso(x.postDate))}</td><td>${esc(k2(x))}${x.vendor?`<div class="l">${esc(x.vendor)}</div>`:''}</td><td>${esc(x.ref)}</td><td>${esc(x.code1)}/${esc(x.code2)}</td><td class="n">${fm(x.gross)}</td><td>${x.dup?'<span class="tag pe">มีในระบบแล้ว/ซ้ำ</span>':''}${x.err.map(e=>`<div class="warn">${esc(e)}</div>`).join('')||(x.dup?'':'<span class="tag ok">ผ่าน</span>')}</td></tr>`).join('')}
+function saveG(){const sel=gRows.filter(x=>x.on);if(!sel.length)return toast('ไม่มีรายการที่เลือก');
+ sel.forEach(x=>{const nm='รหัสงบ '+x.code1+' / '+x.code2;let i=st.items.find(k=>k.name===nm);if(!i){i={id:uid(),no:'',name:nm,code:x.code1+x.code2,auto:true,subs:[{n:'เบิกจ่าย GFMIS',a:0}]};st.items.push(i)}
+  const extra=(x.vendor?'ผู้ขาย: '+x.vendor+' · ':'')+(x.wht||x.fine||x.fee?'หัก ณ ที่จ่าย '+fm(-x.wht)+' · ค่าปรับ '+fm(-x.fine)+' · ค่าธรรมเนียม '+fm(-x.fee)+' · สุทธิ '+fm(x.net)+' · ':'');
+  st.tx.push({id:uid(),itemId:i.id,sub:i.subs[0].n,amount:x.gross,docNo:x.ref,date:dIso(x.recDate),note:extra+'อ้างอิง '+x.ref+' · ผ่านรายการ '+dIso(x.postDate)+' (นำเข้าจาก PDF)',status:'PAID',gDoc:k2(x),gDate:dIso(x.postDate)})});
+ save();render();$('dG').close();toast('นำเข้า '+sel.length+' รายการ ยอดรวม '+fm(sel.reduce((a,x)=>a+x.gross,0))+' บาท')}
 
-// ===== ส่งออก Excel (.xlsx) =====
-function exportXLSX(){
- if(!window.XLSX)return toast('โหลดไลบรารี Excel ไม่สำเร็จ (ต้องเชื่อมต่ออินเทอร์เน็ต)',1);
- const wb=XLSX.utils.book_new();
- const add=(name,rows,w,nc)=>{const ws=XLSX.utils.aoa_to_sheet(rows),R=XLSX.utils.decode_range(ws['!ref']);ws['!cols']=w.map(x=>({wch:x}));
-  for(let r=1;r<=R.e.r;r++)nc.forEach(c=>{const x=ws[XLSX.utils.encode_cell({r,c})];if(x&&x.t=='n')x.z='#,##0.00'});XLSX.utils.book_append_sheet(wb,ws,name)};
- const tot=(rows,c)=>r2(rows.slice(1).reduce((s,r)=>s+(Number(r[c])||0),0));
- const r1=[['ข้อ','รายการ','รหัสงบประมาณ 16 หลัก','คำสั่งจ่าย','งบส่วน ศม.','ตัดรอเบิก','เบิกแล้ว','คงเหลือสุทธิ']];
- st.items.forEach(i=>{const f=fin(i);r1.push([i.no,i.name,i.code,(ord(i.o)||{}).no||'',f.al,f.cm,f.db,f.rem])});
- if(st.items.length){const n=r1.length;r1.push(['','รวม','','',...[4,5,6,7].map(c=>({t:'n',v:tot(r1,c),f:`SUM(${'EFGH'[c-4]}2:${'EFGH'[c-4]}${n})`}))])}
- add('ทะเบียนคุมงบ',r1,[14,60,28,44,16,16,16,16],[4,5,6,7]);
- const r2s=[['ข้อ','รายการ','หมวดรายจ่ายย่อย','วงเงิน','ตัดงบแล้ว (รวมรอเบิก)','เบิกจ่ายแล้ว','คงเหลือตัดได้']];
- st.items.forEach(i=>i.subs.forEach(s=>{const t=st.tx.filter(x=>x.itemId==i.id&&x.sub==s.n),u=sum(t,x=>x.amount),d=sum(t.filter(x=>x.status=='DISBURSED'),x=>x.amount);r2s.push([i.no,i.name,s.n,s.a,u,d,r2(s.a-u)])}));
- add('หมวดย่อย',r2s,[14,50,40,16,20,16,16],[3,4,5,6]);
- const r3=[['เอกสารตัดงบ (ผคง.ศม.)','วันที่ตัดงบ','ข้อ','รายการ','รหัส 16 หลัก','หมวดย่อย','จำนวนเงิน','สถานะ','หมายเลขเบิก (GFMIS)','วันที่ GFMIS','ผู้ดำเนินการ','เลขที่ฎีกาเบิก','ประเภทงบประมาณ','รอบสัปดาห์']];
- st.tx.forEach(t=>{const i=item(t.itemId)||{};r3.push([t.docNo,td(t.date),i.no||'',i.name||'',i.code||'',t.sub,t.amount,t.status=='DISBURSED'?'เบิกจ่ายแล้ว':'รอเบิก GFMIS',t.gDoc,t.gDate?td(t.gDate):'',t.officer,t.dika||'',t.btype||'',t.wk||''])});
- add('ตัดงบ-เบิกจ่าย',r3,[26,12,12,50,28,36,16,16,24,12,22,22,20,16],[6]);
- const mp={};st.tx.filter(t=>t.status=='DISBURSED').forEach(t=>{const k=(t.wk||'ไม่ระบุ')+'|'+(t.btype||'ไม่ระบุ');mp[k]=(mp[k]||0)+t.amount});
- add('สรุปรายสัปดาห์',[['รอบสัปดาห์','ประเภทงบประมาณ','เบิกจ่ายแล้ว']].concat(Object.keys(mp).sort().map(k=>{const[w,b]=k.split('|');return[w,b,r2(mp[k])]})),[18,26,18],[2]);
- const r4=[['คำสั่งจ่าย','หนังสืออ้างอิง','วันที่รับ','กำหนดเบิกจ่าย','จำนวนรายการ','วงเงิน','เบิกแล้ว']];
- st.orders.forEach(o=>{const its=st.items.filter(i=>i.o==o.id),f=its.map(fin);r4.push([o.no,o.ref,td(o.date),o.dl,its.length,sum(f,y=>y.al),sum(f,y=>y.db)])});
- add('สรุปคำสั่งจ่าย',r4,[56,60,12,16,12,16,16],[5,6]);
- XLSX.writeFile(wb,`งบประมาณ_ศม_${today()}.xlsx`);toast('ส่งออก Excel เรียบร้อย')}
-
-// ===== เก็บไฟล์ลงเครื่อง (File System Access API: Chrome / Edge) =====
-const FN='sm-budget-data.json';let dirH=null,ft=0,pruned=0;
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('smfs',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-const hget=async k=>{try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('h').objectStore('h').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}};
-const hset=async(k,v)=>{const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('h','readwrite');t.objectStore('h').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})};
-const wf=async(d,n,txt)=>{const h=await d.getFileHandle(n,{create:true}),w=await h.createWritable();await w.write(txt);await w.close()};
-const perm=async(h,ask)=>{const o={mode:'readwrite'};return await h.queryPermission(o)==='granted'||(ask&&await h.requestPermission(o)==='granted')};
-function setFs(s,msg){
- const T={na:'⚠ เบราว์เซอร์นี้เก็บไฟล์ลงเครื่องไม่ได้ (ใช้ Chrome หรือ Edge บนคอมพิวเตอร์) · ตอนนี้ข้อมูลอยู่ในเบราว์เซอร์เท่านั้น กรุณากด "สำรองข้อมูล" เป็นประจำ',
- off:'ข้อมูลอยู่ในเบราว์เซอร์เท่านั้น · แนะนำกด "เก็บไฟล์ลงเครื่อง" เพื่อบันทึกลงโฟลเดอร์ในคอมพิวเตอร์อัตโนมัติ',
- need:'ต้องอนุญาตการเข้าถึงโฟลเดอร์ข้อมูลอีกครั้ง (กดปุ่ม "อนุญาตโฟลเดอร์ข้อมูล") ระหว่างนี้ข้อมูลยังบันทึกในเบราว์เซอร์',
- ok:`✔ บันทึกลงโฟลเดอร์ "${dirH?dirH.name:''}" อัตโนมัติทุกครั้งที่แก้ไข · ล่าสุด ${new Date().toLocaleTimeString('th-TH')}`,
- err:'✖ บันทึกไฟล์ลงเครื่องไม่สำเร็จ: '+(msg||'')};
- const f=$('fss');f.textContent=T[s];f.style.background=s=='ok'?'#ecfdf5':s=='err'?'#fff1f2':'#fffbeb';
- $('fsbtn').textContent=s=='need'?'อนุญาตโฟลเดอร์ข้อมูล':s=='ok'?'เปลี่ยนโฟลเดอร์':'เก็บไฟล์ลงเครื่อง';$('fsbtn').className='btn '+(s=='ok'?'':'a')}
-async function fsWrite(){if(!dirH)return;
- try{const txt=JSON.stringify(st,null,1);await wf(dirH,FN,txt);
-  const bd=await dirH.getDirectoryHandle('backup',{create:true});await wf(bd,`sm-budget-${today()}.json`,txt);
-  if(!pruned){pruned=1;const old=[];for await(const[n]of bd.entries()){const k=n.match(/^sm-budget-(\d{4}-\d{2}-\d{2})\.json$/);if(k&&Date.now()-new Date(k[1])>120*864e5)old.push(n)}for(const n of old)await bd.removeEntry(n)}
-  setFs('ok')}catch(e){console.error(e);setFs('err',e.message)}}
-function snap(label){if(!dirH)return;const txt=JSON.stringify(st,null,1);
- (async()=>{try{const bd=await dirH.getDirectoryHandle('backup',{create:true});await wf(bd,`${label}-${Date.now()}.json`,txt)}catch(e){console.error(e)}})()}
-async function readFs(){try{const f=await(await dirH.getFileHandle(FN)).getFile(),t=await f.text();return t.trim()?JSON.parse(t):null}catch(e){if(e.name=='NotFoundError')return null;throw e}}
-async function syncFs(){
- try{const raw=await readFs();
-  if(raw&&(raw.ts||0)>(st.ts||0)){const o=norm(raw);o.ts=raw.ts;st=o;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}render();setFs('ok');toast('โหลดข้อมูลล่าสุดจากไฟล์ในเครื่องแล้ว');return}
-  if(raw&&(raw.orders||raw.items||[]).length){try{const bd=await dirH.getDirectoryHandle('backup',{create:true});await wf(bd,`pre-sync-${Date.now()}.json`,JSON.stringify(raw,null,1))}catch(e){}}
-  await fsWrite()}catch(e){console.error(e);setFs('err',e.message)}}
-async function connectFs(){
- if(!window.showDirectoryPicker)return setFs('na');
- try{
-  if(dirH&&!(await perm(dirH,false))&&(await perm(dirH,true))){await syncFs();return}
-  const h=await showDirectoryPicker({id:'smbudget',mode:'readwrite'});dirH=h;await hset('dir',h);await syncFs();toast('เชื่อมโฟลเดอร์ข้อมูลแล้ว')
- }catch(e){if(e.name!='AbortError'){console.error(e);toast('เชื่อมโฟลเดอร์ไม่สำเร็จ: '+e.message+' (ลองเลือกโฟลเดอร์ย่อย ไม่ใช่ Desktop/Documents/Downloads โดยตรง)',1)}}}
-window.addEventListener('beforeunload',e=>{if(ft){e.preventDefault();e.returnValue=''}});
-
-// ===== บันทึกการเบิกด้วยตนเอง: กรอก วันที่ / จำนวนเงิน / เลขที่เอกสารอ้างอิง (+ แนบ PDF ให้ Gemini อ่านและลิงก์รหัสงบ) =====
-let MU=null,MSEL='',MX=null,MR=[],MFN='',MIDX=null;
-const MFB=['gemini-3.1-pro-preview','gemini-2.5-pro','gemini-3.7-flash'];
-function mItems(){const q=$('mq').value.toLowerCase().trim(),cur=$('mit').value,by={};let n=0;
- st.items.forEach(i=>{if(q&&!(i.no+' '+i.name+' '+i.code+' '+((ord(i.o)||{}).no||'')).toLowerCase().includes(q))return;(by[i.o]=by[i.o]||[]).push(i);n++});
- let h='<option value="">— เลือกรหัสงบประมาณ —</option>';
- st.orders.forEach(o=>{const a=by[o.id];if(!a)return;h+=`<optgroup label="${esc(o.no)}">`+a.map(i=>`<option value="${esc(i.id)}">${esc(i.code)} · ข้อ ${esc(i.no)} ${esc(i.name)}</option>`).join('')+'</optgroup>'});
- $('mit').innerHTML=h;$('mit').value=[...$('mit').options].some(o=>o.value==cur)?cur:'';
- $('mqn').textContent=`พบ ${n} จาก ${st.items.length} รายการ`;mSubs()}
-function mSubs(){const i=item($('mit').value),sel=$('msub');sel.innerHTML='';
- if(!i){$('mif').innerHTML='<span class="l">เลือกรหัสงบประมาณก่อน ระบบจะแสดงวงเงินและหมวดย่อยที่เบิกได้</span>';mMax();return}
- const f=fin(i);
- $('mif').innerHTML=`${esc((ord(i.o)||{}).no)}<br><b>${esc(i.name)}</b><br>รหัส 16 หลัก: <code>${esc(i.code)}</code><br><span class="l">งบส่วน ศม. ${m(f.al)} · เบิกแล้ว ${m(f.db)} · ตัดรอเบิก ${m(f.cm)} · คงตัด/เบิกได้ ${m(f.av)} บาท</span>`;
- i.subs.forEach(s=>{const u=sum(st.tx.filter(t=>t.itemId==i.id&&t.sub==s.n),t=>t.amount),r=r2(s.a-u),o=document.createElement('option');o.value=s.n;o.dataset.max=r;o.disabled=!(r>0);o.textContent=`${s.n} (เหลือ ${m(r)})`;sel.append(o)});
- const first=[...sel.options].find(o=>!o.disabled);if(first)sel.value=first.value;mMax()}
-function mMax(){const el=$('mmx'),o=$('msub').selectedOptions[0],a=r2(parseFloat($('mamt').value)||0);el.style.color='';
- if(MSEL||!$('mit').value){el.textContent='';return}
- if(!o||o.disabled){el.textContent='รหัสงบนี้ไม่มีหมวดย่อยที่มีวงเงินเหลือ';el.style.color='#be123c';return}
- const mx=Number(o.dataset.max),over=a>mx+.001;el.textContent=`วงเงินคงเหลือของหมวดนี้ ${m(mx)} บาท`+(over?' — จำนวนเงินที่กรอกเกินวงเงิน':'');if(over)el.style.color='#be123c'}
-function mLink(){const a=r2(parseFloat($('mamt').value)||0),clean=x=>String(x||'').replace(/\s/g,''),ref=clean($('mdoc').value),rr=clean(MX&&MX.ref);
- const L=st.tx.filter(t=>t.status=='PENDING_GFMIS').map(t=>{const dn=clean(t.docNo);return{t,rm:!!dn&&(dn==ref||dn==rr),am:a>0&&Math.abs(t.amount-a)<.005}}).filter(x=>x.rm||x.am).sort((x,y)=>((y.rm&&y.am)-(x.rm&&x.am))||(y.rm-x.rm));
- let cur=MU;if(cur!==null&&cur!==''&&!L.some(x=>x.t.id==cur&&x.am))cur=null;
- if(cur===null){const f=L.find(x=>x.rm&&x.am);cur=f?f.t.id:''}
- MSEL=cur;const box=$('mpd');box.hidden=!L.length;
- if(L.length)box.innerHTML='<b>พบใบตัดงบ ผคง. ที่รอเบิก ซึ่งอาจเป็นรายการเดียวกัน</b><span class="l"> (เลือกเพื่อปิดใบตัดงบนั้น แทนการตัดยอดซ้ำ)</span>'+L.map(x=>{const t=x.t,i=item(t.itemId)||{};return`<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px"><input type="radio" name="mpr" value="${esc(t.id)}" style="width:auto;margin-top:4px" ${MSEL==t.id?'checked':''} ${x.am?'':'disabled'} onchange="mPickP(this.value)"><span>${esc(t.docNo)} · <code>${esc(i.code)}</code> ข้อ ${esc(i.no)} ${esc(t.sub)} · <b>${m(t.amount)}</b> บาท${x.rm?' <span class="tag ok">เลขที่เอกสารตรง</span>':''}${x.am?'':' <span class="tag pe">จำนวนเงินไม่ตรง</span>'}</span></label>`}).join('')+`<label style="display:flex;gap:8px;font-weight:400;margin-top:6px"><input type="radio" name="mpr" value="" style="width:auto" ${MSEL?'':'checked'} onchange="mPickP('')">ไม่ผูกใบตัดงบ — บันทึกเป็นเบิกตรง (ตัดยอดจากหมวดย่อยของรหัสงบด้านล่าง)</label>`;
- $('mdirect').hidden=!!MSEL;mMax()}
-function mPickP(v){MU=v;mLink()}
-function openM(){MGL=null;MU=null;MSEL='';MX=null;MR=[];MFN='';MIDX=null;
- ['mq','mdoc','mamt','mpdf'].forEach(k=>$(k).value='');$('mdate').value=today();$('mst').textContent='';$('mrm').textContent='';$('mbatch').hidden=true;$('mbody').innerHTML='';$('mgo').disabled=false;
- mItems();mLink();$('dM').showModal()}
-const MPROMPT=()=>{const L=st.items.map(i=>`- รหัส ${i.code} | ข้อ ${i.no} | ${i.name} | หมวดย่อย: ${i.subs.map(s=>s.n).join(' ; ')}`).join('\n');
- return`คุณคือผู้ตรวจสอบเอกสารการเงินราชการ (ศูนย์การทหารม้า หน่วยถือจ่าย 19-175) อ่านเอกสาร PDF ที่แนบอย่างละเอียดทุกหน้า รวมทั้งตาราง ตราประทับ และลายมือ แล้วกลั่นข้อมูลการเบิกจ่ายงบประมาณทุกรายการที่พบ
-ตอบเป็น JSON อย่างเดียว: {"rows":[{"date":"YYYY-MM-DD (ค.ศ.) วันที่เบิก/วันที่ในเอกสารเบิก","amount":0,"no":"หมายเลขเบิก/เลขที่เอกสารเบิก","ref":"เลขที่เอกสารตัดงบหรือหนังสืออ้างอิงที่เกี่ยวข้อง ถ้ามี","dika":"เลขที่ฎีกา","btype":"ประเภทงบประมาณ","desc":"รายละเอียดการเบิกสั้น ๆ","item_code":"รหัสงบประมาณที่ลิงก์ได้","sub":"หมวดรายจ่ายย่อย","confidence":"high|medium|low","remark":"ข้อสังเกตหรือจุดที่ไม่แน่ใจ"}]}
-รายการรหัสงบประมาณในระบบ (ใช้ลิงก์เท่านั้น):
-${L}
-กฎ: 1 แถวต่อ 1 รายการเบิก · แปลง พ.ศ. เป็น ค.ศ. · amount เป็นตัวเลขไม่มีจุลภาค · item_code ต้องคัดลอกตรงตามรายการด้านบนทุกตัวอักษร ถ้าไม่มั่นใจให้เว้นว่าง · sub ต้องเป็นชื่อหมวดย่อยของรหัสนั้นตามรายการด้านบนเท่านั้น ถ้าไม่มั่นใจให้เว้นว่าง · ห้ามเดาข้อมูลที่ไม่มีในเอกสาร ให้เว้นว่างและอธิบายใน remark · ตรวจทานตัวเลขและยอดรวมซ้ำก่อนตอบ · ถ้าไม่พบรายการเบิกให้ตอบ {"rows":[]}`};
-async function gemM(parts,models){let err;
- for(const md of models){try{const c=aiCfg(),r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(md)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
-  const j=await r.json();if(!r.ok){const e=new Error((j.error&&j.error.message)||r.status);e.nf=r.status==404||/not found|not supported|no longer available/i.test(e.message);throw e}
-  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,'').trim();
-  if(!t)throw new Error('Gemini ไม่ส่งข้อมูลกลับ');return{o:JSON.parse(t),md}
- }catch(e){err=e;if(!e.nf)throw e}}
- throw err}
-async function runM(){
- const fs=[...$('mpdf').files];if(!fs.length)return toast('เลือกไฟล์ PDF ก่อน',1);
- const c=aiCfg();if(!c.key){toast('กรุณาใส่ Gemini API Key ก่อน',1);return openAI()}
- if(fs.reduce((a,f)=>a+f.size,0)>15e6)return toast('ไฟล์รวมเกิน 15 MB ให้แบ่งนำเข้าทีละส่วน',1);
- $('mgo').disabled=true;$('mst').textContent=`กำลังให้ Gemini (${c.model2}) อ่านเอกสารอย่างละเอียด อาจใช้เวลาสักครู่...`;
- try{const parts=[];for(const f of fs)parts.push({inline_data:{mime_type:'application/pdf',data:await b64(f)}});parts.push({text:MPROMPT()});
-  const{o,md}=await gemM(parts,[c.model2].concat(MFB.filter(x=>x!=c.model2)));
-  MFN=fs.map(f=>f.name).join(', ');MX=null;MIDX=null;$('mrm').textContent='';
-  MR=(Array.isArray(o)?o:o.rows||[]).filter(r=>r&&(Number(String(r.amount).replace(/,/g,''))>0||r.no||r.ref));
-  mRender();
-  $('mst').textContent=MR.length?`อ่านเสร็จด้วย ${md} · พบ ${MR.length} รายการ · ติ๊กเลือกรายการ (หรือเลือกทั้งหมด) แล้วกด "บันทึกรายการที่เลือก"`+(md!=c.model2?` (โมเดล ${c.model2} ใช้ไม่ได้ จึงสลับมาใช้ตัวนี้)`:''):'ไม่พบรายการเบิกในเอกสาร กรอกข้อมูลเองได้'
- }catch(e){console.error(e);$('mst').textContent='ผิดพลาด: '+e.message;toast('อ่านเอกสารไม่สำเร็จ',1)}
- $('mgo').disabled=false}
-// จับคู่รายการที่ AI อ่านได้ กับใบตัดงบที่รอเบิก / รหัสงบในระบบ
-function mMatchAll(){const used=new Set(),plan={},cl=x=>String(x||'').replace(/\s/g,'');
- MR.forEach(r=>{r.a=r2(Number(String(r.amount??'').replace(/,/g,''))||0);
-  if(r.done){r.mt={k:'done',note:'บันทึกแล้ว'};return}
-  const no=String(r.no||'').trim(),ref=String(r.ref||'').trim(),doc=no||ref;
-  if(!(r.a>0)||!doc){r.mt={k:'bad',note:'ข้อมูลไม่ครบ (ต้องมีจำนวนเงินและเลขที่เอกสาร)'};return}
-  if(st.tx.some(t=>t.status=='DISBURSED'&&t.gDoc==doc&&Math.abs(t.amount-r.a)<.005)){r.mt={k:'dup',note:'เคยบันทึกแล้ว (ข้าม)'};return}
-  const cd=String(r.item_code||'').trim(),dc=dg(cd),it=cd?(st.items.find(i=>i.code==cd)||(dc?st.items.find(i=>dg(i.code)==dc):null)):null;
-  let c=st.tx.filter(t=>t.status=='PENDING_GFMIS'&&!used.has(t.id)&&Math.abs(t.amount-r.a)<.005),dm=false;
-  if(c.length>1){const b=c.filter(t=>[no,ref].some(z=>z&&cl(t.docNo)==cl(z))),b2=it?c.filter(t=>t.itemId==it.id&&(!r.sub||simi(t.sub,r.sub))):[];c=b.length?b:b2.length?b2:c;dm=c.length>1}
-  if(c.length){const t=c[0],i=item(t.itemId)||{};used.add(t.id);r.mt={k:'pend',t,note:`จับคู่ใบตัดงบ ${t.docNo} · ${i.no||''} ${t.sub}${dm?' (คาดว่า)':''}`};return}
-  if(it){const s=r.sub?it.subs.find(z=>z.n==r.sub||simi(z.n,r.sub)):null;
-   if(s){const key=it.id+'|'+s.n,u=sum(st.tx.filter(t=>t.itemId==it.id&&t.sub==s.n),t=>t.amount)+(plan[key]||0);
-    if(r2(s.a-u)>=r.a-.005){plan[key]=(plan[key]||0)+r.a;r.mt={k:'new',i:it,s:s.n,note:`เบิกตรง (ไม่มีใบตัดงบ) → ${it.no} ${s.n}`};return}
-    r.mt={k:'none',note:`หมวด ${s.n} วงเงินเหลือไม่พอ — กด "ลิงก์เอง"`};return}
-   r.mt={k:'none',note:`พบรหัสงบ ${it.code} แต่ไม่ทราบหมวดย่อย — กด "ลิงก์เอง"`};return}
-  r.mt={k:'none',note:'ไม่พบใบตัดงบหรือรหัสงบที่ตรง — กด "ลิงก์เอง"'}})}
-const mOk=r=>r.mt&&(r.mt.k=='pend'||r.mt.k=='new');
-function mRender(){mMatchAll();$('mbatch').hidden=!MR.length;
- const dd=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?td(x):'-';
- $('mbody').innerHTML=MR.map((r,i)=>{const k=r.mt.k,can=mOk(r),col=can||k=='done'?'#065f46':k=='dup'?'#64748b':'#be123c';
-  return`<tr><td><input type="checkbox" style="width:auto" ${can?'':'disabled'} ${can&&r.sel!==false?'checked':''} onchange="mSelRow(${i},this.checked)"></td><td style="white-space:nowrap">${dd(r.date)}</td><td class="n"><b>${m(r.a)}</b></td><td>${esc(r.no||r.ref||'')}<div class="l">${[r.dika?'ฎีกา '+esc(r.dika):'',esc(r.btype||''),r.confidence?'มั่นใจ '+esc(r.confidence):''].filter(Boolean).join(' · ')}</div></td><td style="color:${col}">${esc(r.mt.note)}${r.remark?`<div class="l">${esc(r.remark)}</div>`:''}</td><td>${k=='done'||k=='dup'?'':`<button type="button" class="btn s" onclick="mEdit(${i})">ลิงก์เอง</button>`}</td></tr>`}).join('');
- mCount()}
-function mCount(){const ok=MR.filter(mOk),sel=ok.filter(r=>r.sel!==false);
- $('mcnt').textContent=`${sel.length}/${ok.length} รายการ · ${m(sum(sel,r=>r.a))} บาท`;
- $('mall').checked=!!ok.length&&sel.length==ok.length;$('mall').disabled=!ok.length;$('mbs').disabled=!sel.length}
-function mSelRow(i,v){MR[i].sel=v;mCount()}
-function mAll(v){MR.forEach(r=>{if(mOk(r))r.sel=v});mRender()}
-function mEdit(i){MIDX=i;mFill(MR[i]);$('mdoc').scrollIntoView({block:'center',behavior:'smooth'})}
-function saveMB(){let np=0,nn=0,sk=0,amt=0;
- MR.forEach((r,i)=>{if(r.done||r.sel===false||!mOk(r))return;
-  const doc=String(r.no||r.ref||'').trim(),dt=/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:today(),fn=MFN?' · ไฟล์ '+MFN:'';
-  const base={status:'DISBURSED',gDoc:doc,gDate:dt,officer:'บันทึกด้วยตนเอง (Gemini อ่านเอกสาร)',dika:String(r.dika||'').trim(),btype:String(r.btype||'').trim(),wk:isoWk(dt),src:'manual-ai',batch:''};
-  if(r.mt.k=='pend'){const t=st.tx.find(x=>x.id==r.mt.t.id);if(!t||t.status!='PENDING_GFMIS'){sk++;return}Object.assign(t,base);t.note=(t.note||'')+fn;r.done=true;np++;amt+=r.a}
-  else{const it=r.mt.i,sb=it.subs.find(z=>z.n==r.mt.s),u=sum(st.tx.filter(t=>t.itemId==it.id&&t.sub==r.mt.s),t=>t.amount);
-   if(!sb||r2(sb.a-u)<r.a-.005){sk++;return}
-   st.tx.push(Object.assign({id:'TX-'+Date.now()+'-'+i,itemId:it.id,docNo:'เบิกตรง (บันทึกด้วยตนเอง)',date:dt,sub:r.mt.s,amount:r.a,note:(r.desc||'เบิกจ่ายผ่าน GFMIS')+fn},base));r.done=true;nn++;amt+=r.a}});
- if(!np&&!nn){mRender();return toast(sk?'บันทึกไม่ได้ ใบตัดงบถูกใช้ไปแล้วหรือวงเงินไม่พอ':'ไม่มีรายการที่เลือก',1)}
- save();render();mRender();
- toast(`บันทึกเบิกแล้ว ${np+nn} รายการ (ปิดใบตัดงบ ${np} · เบิกตรง ${nn}) ยอด ${m(amt)} บาท`+(sk?` · ข้าม ${sk}`:''));
- if(MR.every(r=>r.mt.k=='done'||r.mt.k=='dup')){$('dM').close();show('t')}}
-function mAfter(){if(MIDX!=null&&MR[MIDX])MR[MIDX].done=true;MIDX=null;MX=null;MU=null;MGL=null;render();show('t');
- if(MR.length){mRender();if(!MR.every(r=>r.mt.k=='done'||r.mt.k=='dup')){['mdoc','mamt'].forEach(k=>$(k).value='');$('mrm').textContent='';mLink();return}}
- $('dM').close()}
-function mFill(r){MX=r||null;MU=null;if(!r)return;
- if(/^\d{4}-\d{2}-\d{2}$/.test(r.date||''))$('mdate').value=r.date;
- const a=Number(String(r.amount??'').replace(/,/g,''));if(a>0)$('mamt').value=r2(a);
- $('mdoc').value=String(r.no||r.ref||'').trim();
- const cd=String(r.item_code||'').trim(),dc=dg(cd),it=cd?(st.items.find(i=>i.code==cd)||(dc?st.items.find(i=>dg(i.code)==dc):null)):null;
- if(it){$('mq').value='';mItems();$('mit').value=it.id;mSubs();const so=[...$('msub').options].find(o=>!o.disabled&&r.sub&&(o.value==r.sub||simi(o.value,r.sub)));if(so)$('msub').value=so.value}
- else{$('mit').value='';mSubs()}
- $('mrm').textContent=[r.confidence?'ความมั่นใจ: '+r.confidence:'',r.dika?'เลขที่ฎีกา '+r.dika:'',r.btype||'',it?'ลิงก์รหัสงบ '+it.code+(r.sub?' · '+r.sub:''):'AI ไม่พบรหัสงบที่ตรง — เลือกรหัสงบเอง',r.remark||''].filter(Boolean).join(' · ');
- mLink()}
-function subM(e){e.preventDefault();const a=r2(parseFloat($('mamt').value)),no=$('mdoc').value.trim(),dt=$('mdate').value;
- if(!(a>0)||!no||!dt)return toast('กรอกวันที่ จำนวนเงิน และเลขที่เอกสารอ้างอิงให้ครบ',1);
- const ex=MX||{},fn=MFN?' · ไฟล์ '+MFN:'';
- if(st.tx.some(t=>t.status=='DISBURSED'&&t.gDoc==no&&Math.abs(t.amount-a)<.005)&&!confirm('มีรายการเบิกที่เลขที่เอกสารและจำนวนเงินเดียวกันแล้ว ต้องการบันทึกซ้ำหรือไม่?'))return;
- const base={status:'DISBURSED',gDoc:no,gDate:dt,officer:MX?'บันทึกด้วยตนเอง (Gemini อ่านเอกสาร)':'บันทึกด้วยตนเอง',dika:String(ex.dika||'').trim(),btype:String(ex.btype||'').trim(),wk:isoWk(dt),src:MX?'manual-ai':'manual',batch:''};
- if(MSEL){const t=st.tx.find(x=>x.id==MSEL);if(!t||t.status!='PENDING_GFMIS')return toast('ใบตัดงบนี้ถูกเบิกหรือยกเลิกไปแล้ว',1);
-  if(Math.abs(t.amount-a)>=.005)return toast(`จำนวนเงินต้องเท่ากับใบตัดงบ ${m(t.amount)} บาท`,1);
-  Object.assign(t,base);if(fn)t.note=(t.note||'')+fn;
-  mLinkGl(t.id);save();mAfter();return toast(`ปิดใบตัดงบ ${t.docNo} · เบิก ${m(a)} บาท แล้ว`)}
- const i=item($('mit').value),o=$('msub').selectedOptions[0];
- if(!i||!o||o.disabled)return toast('เลือกรหัสงบประมาณและหมวดย่อยที่ยังมีวงเงินเหลือ (ลิงก์ตัดงบ)',1);
- const mx=Number(o.dataset.max);if(a>mx+.001)return toast(`จำนวนเงินเกินวงเงินคงเหลือของหมวดนี้ (${m(mx)} บาท)`,1);
- const nid='TX-'+Date.now();st.tx.push(Object.assign({id:nid,itemId:i.id,docNo:'เบิกตรง (บันทึกด้วยตนเอง)',date:dt,sub:o.value,amount:a,note:(ex.desc||'เบิกจ่ายผ่าน GFMIS')+fn},base));mLinkGl(nid);
- save();mAfter();toast(`บันทึกเบิก ${m(a)} บาท → ${i.no} ${o.value} แล้ว`)}
-
-// ===== ทะเบียนเบิกจ่ายจากระบบ GFMIS (บันทึกหลักของแผนกการเงิน) =====
-let MGL=null,LR=[],LREP=null;
-const GKN={direct:'จ่ายตรงผู้ขาย',dept:'จ่ายผ่านส่วนราชการ'};
-const GLD=[
- ['direct','KC','3100007329','P700000028','2026-11-15','2026-11-15','บริษัท โทรคมนาคมแห่งชาติ จำกัด (มหาชน)','9865589168','02004132001002000000',18874.80,-176.40,0,-12.00,18686.40],
- ['direct','KC','3100007330','P700000029','2026-11-15','2026-11-15','บริษัท ไปรษณีย์ไทย จำกัด','1231385308','02004132001002000000',1345.00,-13.45,0,-12.00,1319.55],
- ['dept','KL','3600002448','P700000018','2026-11-01','2026-11-01','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',1081440.00,0,0,0,1081440.00],
- ['dept','KL','3600002449','P700000019','2026-11-01','2026-11-01','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',222816.00,0,0,0,222816.00],
- ['dept','KL','3600002450','P700000017','2026-11-01','2026-11-01','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',40430.00,0,0,0,40430.00],
- ['dept','KL','3600002474','P700000013','2026-11-02','2026-11-02','ศูนย์การทหารม้าสระบุรี','1156049709','02004090004005000030',41400.00,0,0,0,41400.00],
- ['dept','KL','3600002476','P700000014','2026-11-02','2026-11-02','ศูนย์การทหารม้าสระบุรี','1156049709','90909440023000974',10000.00,0,0,0,10000.00],
- ['dept','KL','3600002477','P700000016','2026-11-02','2026-11-02','ศูนย์การทหารม้าสระบุรี','1156049709','90909620002000972',9900.00,0,0,0,9900.00],
- ['dept','KL','3600002478','P700000015','2026-11-02','2026-11-02','ศูนย์การทหารม้าสระบุรี','1156049709','90909440023000973',1880.00,0,0,0,1880.00],
- ['dept','KL','3600003142','P700000020','2026-11-09','2026-11-09','ศูนย์การทหารม้าสระบุรี','1156049709','90909620002000972',40580.00,0,0,0,40580.00],
- ['dept','KL','3600003144','P700000021','2026-11-09','2026-11-09','ศูนย์การทหารม้าสระบุรี','1156049709','90909440023000973',660.00,0,0,0,660.00],
- ['dept','KL','3600003541','P700000022','2026-11-10','2026-11-10','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',918240.00,0,0,0,918240.00],
- ['dept','KL','3600003554','P700000023','2026-11-11','2026-11-11','ศูนย์การทหารม้าสระบุรี','1156049709','90909620002000972',74006.00,0,0,0,74006.00],
- ['dept','KL','3600003555','P700000024','2026-11-11','2026-11-11','ศูนย์การทหารม้าสระบุรี','1156049709','90909440023000973',1420.00,0,0,0,1420.00],
- ['dept','K0','3600003794','P700000025','2026-11-12','2026-11-20','ศูนย์การทหารม้าสระบุรี','1156049709','02004140003001000000',390820.00,0,0,0,390820.00],
- ['dept','K0','3600003795','P700000026','2026-11-12','2026-11-20','ศูนย์การทหารม้าสระบุรี','1156049709','02004140003001000000',14290.00,0,0,0,14290.00],
- ['dept','KL','3600003796','P700000027','2026-11-12','2026-11-20','ศูนย์การทหารม้าสระบุรี','1156049709','02004142003002000000',20097.00,0,0,0,20097.00],
- ['dept','K0','3600004536','P700000030','2026-11-17','2026-11-21','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',133400.00,0,0,0,133400.00],
- ['dept','KL','3600005181','P700000033','2026-11-19','2026-11-19','ศูนย์การทหารม้าสระบุรี','1156049709','90909620002000972',20691.75,0,0,0,20691.75],
- ['dept','KL','3600005184','P700000034','2026-11-19','2026-11-19','ศูนย์การทหารม้าสระบุรี','1156049709','90909440023000973',330.00,0,0,0,330.00],
- ['dept','KL','3600005377','P700000035','2026-11-20','2026-11-20','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',977280.00,0,0,0,977280.00],
- ['dept','KL','3600005424','P700000036','2026-11-20','2026-11-20','ศูนย์การทหารม้าสระบุรี','1156049709','90909620002000972',109200.00,0,0,0,109200.00],
- ['dept','KL','3600005780','P700000037','2026-11-23','2026-11-23','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',3840.00,0,0,0,3840.00],
- ['dept','KL','3600005781','P700000038','2026-11-23','2026-11-23','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',3360.00,0,0,0,3360.00],
- ['dept','KL','3600005782','P700000039','2026-11-23','2026-11-23','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',9984.00,0,0,0,9984.00],
- ['dept','KL','3600005783','P700000040','2026-11-23','2026-11-23','ศูนย์การทหารม้าสระบุรี','1156049709','02004132001002000000',7920.00,0,0,0,7920.00]];
-function glSeed(){return GLD.map(r=>({id:'GL-'+r[1]+'-'+r[2],kind:r[0],dtype:r[1],doc:r[2],ref:r[3],date:r[4],pdate:r[5],vendor:r[6],bank:r[7],code:r[8],amount:r[9],wht:r[10],fine:r[11],fee:r[12],net:r[13],txId:'',src:'report'}))}
-function glNames(){return{[GF.B[0]]:`กิจการพลเรือน (${GF.B[1]})`,[GF.C[0]]:`บุคลากรภาครัฐ / ค้างเบิก (${GF.C[1]})`}}
-const GL=()=>st.gl||(st.gl=[]);
-const gName=c=>(st.glc&&st.glc[c])||'';
-const gOtherSum=x=>r2((x.wht||0)+(x.fine||0)+(x.fee||0));
-function renderG(){const L=GL(),q=$('q').value.toLowerCase().trim(),k0=$('gk').value,c0=$('gc').value,codes=[...new Set(L.map(x=>x.code))].sort();
- $('gc').innerHTML='<option value="">ทุกรหัสงบประมาณ</option>'+codes.map(c=>`<option value="${esc(c)}">${esc(c)}${gName(c)?' · '+esc(gName(c)):''}</option>`).join('');$('gc').value=codes.includes(c0)?c0:'';
- const cf=$('gc').value,F=L.filter(x=>(!k0||x.kind==k0)&&(!cf||x.code==cf)&&(!q||(x.doc+' '+x.ref+' '+x.vendor+' '+x.code+' '+x.dtype+' '+gName(x.code)).toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||String(b.doc).localeCompare(String(a.doc)));
- const T=f=>sum(F,x=>Number(x[f])||0),lk=F.filter(x=>gAlloc(x)>=x.amount-.004).length;
- $('gp').textContent=L.length;
- $('gkp').innerHTML=`<div class="c"><div class="l">จำนวนรายการขอเบิก</div><div class="v">${F.length}</div><div class="l">ลิงก์งบแล้ว ${lk} · ยังไม่ลิงก์ ${F.length-lk}</div></div>
- <div class="c"><div class="l">ยอดขอเบิก (บาท)</div><div class="v">${m(T('amount'))}</div><div class="l">จ่ายตรงผู้ขาย ${m(sum(F.filter(x=>x.kind=='direct'),x=>x.amount))}</div></div>
- <div class="c"><div class="l">ภาษีหัก ณ ที่จ่าย / ค่าปรับ / ค่าธรรมเนียม</div><div class="v" style="color:#be123c">${m(r2(T('wht')+T('fine')+T('fee')))}</div><div class="l">ค่าติดลบ = หักออกจากยอดขอเบิก</div></div>
- <div class="c" style="background:var(--g9);color:#fff"><div class="l" style="color:#c7d2c2">ยอดเงินสุทธิ (บาท)</div><div class="v" style="color:var(--au)">${m(T('net'))}</div><div class="l" style="color:#c7d2c2">จ่ายผ่านส่วนราชการ ${m(sum(F.filter(x=>x.kind=='dept'),x=>x.net))}</div></div>`;
- $('gb').innerHTML=F.map(x=>{
-  return`<tr><td style="white-space:nowrap">${td(x.date)}${x.pdate&&x.pdate!=x.date?`<div class="l">ผ่านรายการ ${td(x.pdate)}</div>`:''}</td><td>${esc(x.dtype)}</td><td><b>${esc(x.doc)}</b><div class="l">${esc(x.ref)}</div></td><td>${esc(x.vendor)}<div class="l">${esc(x.bank)}</div></td><td><span class="tag ${x.kind=='direct'?'pe':'ok'}">${GKN[x.kind]||''}</span></td><td><code>${esc(x.code)}</code><div class="l">${esc(gName(x.code))}</div></td><td class="n">${m(x.amount)}</td><td class="n">${m(gOtherSum(x))}</td><td class="n"><b>${m(x.net)}</b></td><td>${(()=>{const ts=gTxs(x),rm=r2(x.amount-sum(ts,t=>t.amount));return(ts.length?`<span class="tag ${rm>.004?'pe':'ok'}">${rm>.004?'ตัดบางส่วน':'ตัดงบแล้ว'}</span><div class="l">${ts.map(t=>{const i=item(t.itemId)||{};return esc((i.no||'')+' '+t.sub)+' '+m(t.amount)}).join('<br>')}</div>`:'')+(rm>.004?`${ts.length?`<div class="l" style="color:#be123c">คงค้าง ${m(rm)}</div>`:''}<button class="btn s a" onclick="gLink('${esc(x.id)}')">ลิงก์งบ</button>`:'')})()}</td><td><button class="btn s" onclick="gDel('${esc(x.id)}')">ลบ</button></td></tr>`}).join('')||'<tr><td colspan="11" class="l" style="text-align:center">ยังไม่มีรายการ — กด "นำเข้ารายงาน GFMIS (PDF)"</td></tr>';
- $('gf').innerHTML=`<tr><td colspan="6" class="n">รวม (บาท)</td><td class="n">${m(T('amount'))}</td><td class="n">${m(r2(T('wht')+T('fine')+T('fee')))}</td><td class="n">${m(T('net'))}</td><td colspan="2"></td></tr>`;
- const by={};F.forEach(x=>{const b=by[x.code]||(by[x.code]={n:0,a:0,net:0});b.n++;b.a+=x.amount;b.net+=x.net});
- $('gs').innerHTML=Object.keys(by).sort().map(c=>`<tr><td><code>${esc(c)}</code></td><td>${gName(c)?esc(gName(c)):'<span class="l">ยังไม่ระบุชื่อ</span>'} <button class="btn s" onclick="gRename('${esc(c)}')">ตั้งชื่อ</button></td><td>${gSel(c)}</td><td class="n">${by[c].n}</td><td class="n">${m(r2(by[c].a))}</td><td class="n"><b>${m(r2(by[c].net))}</b></td></tr>`).join('')||'<tr><td colspan="6" class="l" style="text-align:center">-</td></tr>'}
-function gRename(c){const n=prompt('ชื่อ / คำอธิบายของรหัสงบประมาณ '+c,gName(c));if(n===null)return;(st.glc=st.glc||{})[c]=n.trim();save();render()}
-function gDel(id){const g=GL().find(x=>x.id==id);if(!g)return;if(!confirm(`ลบรายการ ${g.dtype} ${g.doc} ออกจากทะเบียน GFMIS? (รายการตัดยอดงบที่ลิงก์ไว้จะไม่ถูกลบ)`))return;st.gl=GL().filter(x=>x.id!=id);save();render()}
-function gLink(id){const g=GL().find(x=>x.id==id);if(!g)return;openM();MGL=id;$('mdate').value=g.date;$('mamt').value=r2(g.amount-gAlloc(g));$('mdoc').value=g.doc;mLink();
- $('mrm').textContent=`ลิงก์จากทะเบียน GFMIS: ${g.dtype} ${g.doc} · ${g.vendor} · ${g.code}${gName(g.code)?' ('+gName(g.code)+')':''} — เลือกรหัสงบและหมวดย่อยที่จะตัดยอด`}
-function mLinkGl(tid){if(!MGL)return;const g=GL().find(x=>x.id==MGL);if(g)(g.txIds=g.txIds||[]).push(tid)}
-function exportGL(){dl(`ทะเบียนเบิกจ่ายGFMIS_ศม_${today()}.csv`,csv([['วันที่บันทึก','วันที่ผ่านรายการ','กรณี','ประเภท','เลขที่เอกสาร','ผู้ขาย/ผู้รับเงิน','บัญชีธนาคาร','การอ้างอิง','รหัสงบประมาณ','ชื่อรหัส','จำนวนเงินขอเบิก','ภาษีหัก ณ ที่จ่าย','ค่าปรับ','ค่าธรรมเนียม','จำนวนเงินสุทธิ','ลิงก์งบ']].concat(GL().map(x=>{return[x.date,x.pdate,GKN[x.kind]||'',x.dtype,x.doc,x.vendor,x.bank,x.ref,x.code,gName(x.code),x.amount,x.wht,x.fine,x.fee,x.net,gTxs(x).map(t=>{const i=item(t.itemId)||{};return(i.no||'')+' '+t.sub+' '+t.amount}).join(' ; ')]}))),'text/csv')}
-// ---- นำเข้ารายงาน NAP_RPTW01 ด้วย Gemini ----
-function openL(){$('lpdf').value='';$('ljs').value='';$('lst').textContent='';LR=[];LREP=null;lRender();$('dL').showModal()}
-const LPROMPT=()=>`คุณคือผู้ตรวจสอบเอกสารการเงินราชการ อ่านรายงาน "รายงานสรุปรายการเบิกจ่ายของหน่วยงาน" (Report Code NAP_RPTW01) จากระบบ GFMIS ที่แนบอย่างละเอียดทุกหน้า ทั้งกรณีจ่ายตรงผู้ขาย และกรณีจ่ายผ่านส่วนราชการ
-ตอบเป็น JSON อย่างเดียว: {"rows":[{"kind":"direct = กรณีจ่ายตรงผู้ขาย | dept = กรณีจ่ายผ่านส่วนราชการ","dtype":"ประเภทเอกสาร เช่น KC KL K0","doc":"เลขที่เอกสาร","ref":"การอ้างอิง เช่น P700000028","date":"วันที่บันทึก YYYY-MM-DD (ค.ศ.)","pdate":"วันที่ผ่านรายการ YYYY-MM-DD (ค.ศ.)","vendor":"ชื่อผู้ขาย/ผู้รับเงิน (ต่อบรรทัดที่ถูกตัดให้เป็นประโยคเดียว)","bank":"บัญชีธนาคารที่รับเงิน","code":"รหัสงบประมาณ ต่อทุกบรรทัดเป็นตัวเลขติดกันไม่มีเว้นวรรค","amount":0,"wht":0,"fine":0,"fee":0,"net":0}],"report_total_net":0,"report_item_count":0}
-กฎ: 1 แถวต่อ 1 รายการ ห้ามนำแถว "ผลรวม" มาเป็นรายการ · แปลง พ.ศ. เป็น ค.ศ. · ตัวเลขเงินไม่มีจุลภาค และคงเครื่องหมายลบของภาษีหัก ณ ที่จ่าย ค่าปรับ ค่าธรรมเนียม ตามรายงาน · amount = จำนวนเงินขอเบิก, net = จำนวนเงินสุทธิ · report_total_net และ report_item_count คือ "รวมจำนวนเงินสุทธิ" และ "รวมจำนวนรายการขอเบิก" ท้ายรายงาน (ถ้ารวมหลายไฟล์ให้ใช้ผลรวมของทุกไฟล์) · ห้ามเดาข้อมูลที่ไม่มีในเอกสาร ให้เว้นว่าง · ตรวจทานตัวเลขซ้ำก่อนตอบ`;
-async function runL(){
- const fs=[...$('lpdf').files];if(!fs.length)return toast('เลือกไฟล์ PDF ก่อน',1);
- const c=aiCfg();if(!c.key){toast('กรุณาใส่ Gemini API Key ก่อน',1);return openAI()}
- if(fs.reduce((a,f)=>a+f.size,0)>15e6)return toast('ไฟล์รวมเกิน 15 MB ให้แบ่งนำเข้าทีละส่วน',1);
- $('lgo').disabled=true;$('lst').textContent=`กำลังให้ Gemini (${c.model2}) อ่านรายงานอย่างละเอียด...`;
- try{const parts=[];for(const f of fs)parts.push({inline_data:{mime_type:'application/pdf',data:await b64(f)}});parts.push({text:LPROMPT()});
-  const{o,md}=await gemM(parts,[c.model2].concat(MFB.filter(x=>x!=c.model2)));
-  $('ljs').value=JSON.stringify(o,null,1);lParse();$('lst').textContent=`อ่านเสร็จด้วย ${md} · ตรวจผลก่อนบันทึก`
- }catch(e){console.error(e);$('lst').textContent='ผิดพลาด: '+e.message;toast('อ่านรายงาน GFMIS ไม่สำเร็จ',1)}
- $('lgo').disabled=false}
-function lParse(){let o,rows;
- try{o=JSON.parse($('ljs').value);rows=Array.isArray(o)?o:o.rows;if(!Array.isArray(rows))throw 0}
- catch(e){LR=[];LREP=null;return lRender($('ljs').value.trim()?'JSON ไม่ถูกต้อง':'')}
- const nn=x=>r2(Number(String(x??'').replace(/,/g,''))||0);
- LREP=!Array.isArray(o)&&o.report_total_net!=null&&Number(o.report_total_net)?{net:nn(o.report_total_net),n:Number(o.report_item_count)||0}:null;
- LR=rows.map(r=>({kind:r.kind=='direct'?'direct':'dept',dtype:String(r.dtype||'').trim(),doc:String(r.doc||'').trim(),ref:String(r.ref||'').trim(),date:String(r.date||''),pdate:String(r.pdate||''),vendor:String(r.vendor||'').replace(/\s+/g,' ').trim(),bank:String(r.bank||'').trim(),code:dg(r.code),amount:nn(r.amount),wht:nn(r.wht),fine:nn(r.fine),fee:nn(r.fee),net:nn(r.net)}));
- lRender()}
-const lOk=r=>r.st=='ok';
-function lRender(msg){const seen=new Set();
- LR.forEach(r=>{const key=r.dtype+'|'+r.doc,w=[];
-  if(!r.doc||!(r.amount>0)){r.st='bad';r.note='ข้อมูลไม่ครบ (ต้องมีเลขที่เอกสารและจำนวนเงิน)';return}
-  if(GL().some(x=>x.dtype==r.dtype&&x.doc==r.doc)||seen.has(key)){r.st='dup';r.note='เคยบันทึกแล้ว / ซ้ำในไฟล์ (ข้าม)';return}
-  seen.add(key);r.st='ok';
-  if(r.code.length!=20&&r.code.length!=17)w.push('รหัสงบประมาณยาว '+r.code.length+' หลัก ตรวจสอบ');
-  if(Math.abs(r2(r.amount+r.wht+r.fine+r.fee)-r.net)>.01)w.push('ยอดสุทธิไม่เท่ากับขอเบิก+หัก');
-  r.note=w.length?w.join(' · '):'พร้อมบันทึก';r.warn=w.length>0});
- const ok=LR.filter(lOk),sel=ok.filter(r=>r.sel!==false),tot=sum(LR,r=>r.net);
- let rc='';if(LREP){const d=r2(tot-LREP.net);rc=`<div class="l" style="color:${d==0&&(!LREP.n||LREP.n==LR.length)?'#065f46':'#be123c'}">ตรวจกับยอดท้ายรายงาน: สุทธิที่อ่านได้ ${m(tot)} · ท้ายรายงาน ${m(LREP.net)}${d==0?' ✔ ตรงกัน':' ✘ ต่างกัน '+m(d)} · ${LR.length}${LREP.n?'/'+LREP.n:''} รายการ</div>`}
- $('lsum').innerHTML=msg?`<div class="l">${esc(msg)}</div>`:!LR.length?'':`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><label style="display:flex;gap:6px;align-items:center;font-weight:600;font-size:.85rem"><input type="checkbox" id="lall" style="width:auto" ${ok.length&&sel.length==ok.length?'checked':''} ${ok.length?'':'disabled'} onchange="lAll(this.checked)"> เลือกทั้งหมด <span class="l">${sel.length}/${ok.length} รายการ · สุทธิ ${m(sum(sel,r=>r.net))} บาท</span></label><button class="btn p" ${sel.length?'':'disabled'}>บันทึกรายการที่เลือกเข้าทะเบียน</button></div>${rc}
- <div class="tw"><table><thead><tr><th></th><th>วันที่</th><th>ประเภท / เลขที่เอกสาร</th><th>ผู้ขาย / ผู้รับเงิน</th><th>กรณี</th><th>รหัสงบประมาณ</th><th class="n">ขอเบิก</th><th class="n">สุทธิ</th><th>ผลตรวจ</th></tr></thead><tbody>${LR.map((r,i)=>{const can=lOk(r);return`<tr><td><input type="checkbox" style="width:auto" ${can?'':'disabled'} ${can&&r.sel!==false?'checked':''} onchange="lSel(${i},this.checked)"></td><td style="white-space:nowrap">${/^\d{4}-\d{2}-\d{2}$/.test(r.date)?td(r.date):'-'}</td><td>${esc(r.dtype)} <b>${esc(r.doc)}</b><div class="l">${esc(r.ref)}</div></td><td>${esc(r.vendor)}</td><td>${GKN[r.kind]}</td><td><code>${esc(r.code)}</code></td><td class="n">${m(r.amount)}</td><td class="n"><b>${m(r.net)}</b></td><td style="color:${r.st=='ok'&&!r.warn?'#065f46':r.st=='ok'?'#b45309':r.st=='dup'?'#64748b':'#be123c'}">${esc(r.note)}</td></tr>`}).join('')}</tbody></table></div>`}
-function lSel(i,v){LR[i].sel=v;lRender()}
-function lAll(v){LR.forEach(r=>{if(lOk(r))r.sel=v});lRender()}
-function saveL(e){e.preventDefault();let n=0,amt=0;const stamp=Date.now();
- LR.forEach((r,i)=>{if(!lOk(r)||r.sel===false)return;if(GL().some(x=>x.dtype==r.dtype&&x.doc==r.doc))return;
-  GL().push({id:'GL-'+r.dtype+'-'+r.doc+(GL().some(x=>x.id=='GL-'+r.dtype+'-'+r.doc)?'-'+stamp+i:''),kind:r.kind,dtype:r.dtype,doc:r.doc,ref:r.ref,date:r.date,pdate:r.pdate,vendor:r.vendor,bank:r.bank,code:r.code,amount:r.amount,wht:r.wht,fine:r.fine,fee:r.fee,net:r.net,txId:'',src:'import'});n++;amt+=r.net});
- if(!n)return toast('ไม่มีรายการที่เลือก',1);
- save();$('dL').close();render();show('g');toast(`บันทึกเข้าทะเบียน GFMIS ${n} รายการ · สุทธิ ${m(r2(amt))} บาท`)}
-{const _r2=render;render=function(){_r2();renderG()}}
-
-// ===== ควบคุมงบ: เทียบงบส่วนกลางที่ได้รับ กับยอดเบิกจริง และตัดงบลงรายการ =====
-let KR=[],GI={};
-const GGN={A:'ฝึกอบรม / ยุทธการ / ศึกษา ('+GF.A[1]+')',B:'กิจการพลเรือน ('+GF.B[1]+')',C:'บุคลากรภาครัฐ / ค้างเบิก ('+GF.C[1]+')'};
-function glMapDef(){return{[GF.B[0]]:'B',[GF.C[0]]:'C'}}
-const gGrp=c=>(st.glm&&st.glm[c])||'';
-const gTxs=x=>{const ids=[...(x.txIds||[])];if(x.txId)ids.push(x.txId);return ids.map(id=>st.tx.find(t=>t.id==id)).filter(Boolean)};
-const gAlloc=x=>sum(gTxs(x),t=>t.amount);
-function gSel(c){return`<select onchange="gMap('${esc(c)}',this.value)" style="min-width:140px"><option value="">ไม่ตัดงบ</option>${['A','B','C'].map(G=>`<option value="${G}" ${gGrp(c)==G?'selected':''}>ชุด ${G}</option>`).join('')}</select>`}
-function gMap(c,v){st.glm=st.glm||{};if(v)st.glm[c]=v;else delete st.glm[c];save();render()}
-function renderGK(){const L=GL(),el=$('gctl');if(!el)return;
- const rows=['A','B','C'].map(G=>{const its=st.items.filter(i=>i.gf==G),al=sum(its,i=>sum(i.subs,s=>s.a)),ls=L.filter(x=>gGrp(x.code)==G),d=sum(ls,x=>x.amount),cut=sum(ls,x=>Math.min(x.amount,gAlloc(x)));return{G,n:its.length,al,d,cut,rem:r2(al-d),pend:r2(d-cut),nl:ls.length}});
- const un=L.filter(x=>!gGrp(x.code));
- el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b>ควบคุมงบประมาณ: งบส่วนกลางที่ได้รับ เทียบ เบิกจริงตามทะเบียน GFMIS</b><button class="btn a" onclick="openK()">ตัดงบลงรายการ (จัดสรรร่าง)</button></div>
- <div class="tw"><table><thead><tr><th>ชุดรหัส GFMIS</th><th class="n">งบส่วนกลางที่ได้รับ (ตามคำสั่งจ่ายที่บันทึก)</th><th class="n">เบิกจริง (ทะเบียน GFMIS)</th><th class="n">คงเหลือต้องเบิกให้หมด</th><th class="n">ตัดลงรายการแล้ว</th><th class="n">รอตัดลงรายการ</th><th>สถานะ</th></tr></thead><tbody>${rows.map(r=>{const over=r.d>r.al+.004,pc=r.al?Math.min(100,r.d/r.al*100):0;
-  const stt=!r.n?'<span class="l">ยังไม่มีคำสั่งจ่ายของชุดนี้</span>':over?`<span class="tag" style="background:#fee2e2;color:#9f1239">เบิกเกินงบที่บันทึก ${m(r2(r.d-r.al))}</span><div class="l">ตรวจว่าบันทึกคำสั่งจ่ายครบหรือยัง</div>`:r.rem<=.004?'<span class="tag ok">เบิกครบแล้ว</span>':`<span class="tag pe">ต้องเบิกอีก ${m(r.rem)}</span>`;
-  return`<tr><td><b>ชุด ${r.G}</b> ${esc(GGN[r.G])}<div class="l">${r.n} รายการงบ · ${r.nl} เอกสาร GFMIS</div></td><td class="n">${m(r.al)}</td><td class="n">${m(r.d)}</td><td class="n" style="color:${over?'#be123c':'#065f46'}"><b>${m(r.rem)}</b></td><td class="n">${m(r.cut)}</td><td class="n" style="color:#d97706">${m(r.pend)}</td><td>${stt}<div class="pb"><i style="width:${pc}%;background:${over?'#be123c':'#059669'}"></i></div></td></tr>`}).join('')}</tbody></table></div>
- <div class="l" style="margin-top:6px">${un.length?`รหัสที่ยังไม่กำหนดชุดงบ ${un.length} เอกสาร ยอด ${m(sum(un,x=>x.amount))} บาท — ยังไม่ถูกตัดงบ (กำหนดชุดที่ตาราง "สรุปตามรหัสงบประมาณ" ด้านล่าง)`:'ทุกรหัสถูกกำหนดชุดงบแล้ว'} · ค่าติดลบในช่อง "คงเหลือ" = เบิกเกินกว่าคำสั่งจ่ายที่บันทึกไว้</div>`}
-function kInit(){GI={};['A','B','C'].forEach(G=>{GI[G]=st.items.filter(i=>i.gf==G).sort((a,b)=>((ord(a.o)||{}).date||'').localeCompare((ord(b.o)||{}).date||'')||st.items.indexOf(a)-st.items.indexOf(b))})}
-function kAlloc(){const plan={};
- KR.forEach(r=>{r.al=[];r.rem=r.need;if(r.sel===false)return;let R=r.need;
-  for(const it of GI[r.G]){for(const s of it.subs){if(R<=.004)break;const key=it.id+'|'+s.n,cap=r2(s.a-sum(st.tx.filter(t=>t.itemId==it.id&&t.sub==s.n),t=>t.amount)-(plan[key]||0));if(cap<=.004)continue;const x=r2(Math.min(R,cap));r.al.push({i:it,s:s.n,a:x});plan[key]=(plan[key]||0)+x;R=r2(R-x)}}
-  r.rem=R})}
-function openK(){kInit();
- KR=GL().filter(x=>gGrp(x.code)&&x.amount>0&&r2(x.amount-gAlloc(x))>.004).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||String(a.doc).localeCompare(String(b.doc))).map(g=>({g,G:gGrp(g.code),need:r2(g.amount-gAlloc(g))}));
- if(!KR.length)return toast('ไม่มีรายการที่กำหนดชุดงบแล้วและยังไม่ได้ตัดงบ — กำหนดชุดงบที่ตารางสรุปตามรหัสก่อน',1);
- kAlloc();KR.forEach(r=>{r.sel=r.rem<=.004&&r.al.length>0});kAlloc();kRender();$('dK').showModal()}
-function kRender(){const sel=KR.filter(r=>r.sel!==false),cut=sum(sel,r=>sum(r.al,o=>o.a)),unc=sum(sel,r=>r.rem),can=sel.some(r=>r.al.length);
- $('ksum').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><label style="display:flex;gap:6px;align-items:center;font-weight:600;font-size:.85rem"><input type="checkbox" style="width:auto" ${sel.length==KR.length?'checked':''} onchange="kAll(this.checked)"> เลือกทั้งหมด <span class="l">${sel.length}/${KR.length} เอกสาร · ตัดงบรวม ${m(cut)} บาท${unc>.004?` · <b style="color:#be123c">เกินวงเงิน ${m(unc)}</b>`:''}</span></label><button class="btn p" ${can?'':'disabled'}>ยืนยันตัดงบรายการที่เลือก</button></div>
- <div class="tw"><table><thead><tr><th></th><th>วันที่</th><th>เอกสาร GFMIS</th><th>ชุด</th><th class="n">ยอดที่ต้องตัด</th><th>ร่างการตัดงบ (ข้อ · หมวดย่อย · จำนวนเงิน)</th><th class="n">เกินวงเงิน / ตัดไม่ได้</th></tr></thead><tbody>${KR.map((r,i)=>{const g=r.g,s=r.sel!==false;
-  return`<tr><td><input type="checkbox" style="width:auto" ${s?'checked':''} onchange="kSel(${i},this.checked)"></td><td style="white-space:nowrap">${td(g.date)}</td><td>${esc(g.dtype)} <b>${esc(g.doc)}</b><div class="l">${esc(g.vendor)}</div></td><td>${r.G}</td><td class="n"><b>${m(r.need)}</b></td><td>${s?(r.al.length?r.al.map(o=>`<div>${esc(o.i.no)} · ${esc(o.s)} · <b>${m(o.a)}</b></div>`).join(''):'<span class="l">ไม่มีวงเงินเหลือในชุดนี้</span>'):'<span class="l">— ไม่เลือก —</span>'}</td><td class="n" style="color:#be123c">${s&&r.rem>.004?m(r.rem):''}</td></tr>`}).join('')}</tbody></table></div>`}
-function kSel(i,v){KR[i].sel=v;kAlloc();kRender()}
-function kAll(v){KR.forEach(r=>r.sel=v);kAlloc();kRender()}
-function saveK(e){e.preventDefault();kAlloc();let n=0,tn=0,amt=0,sk=0;const ts=Date.now();
- KR.forEach((r,ri)=>{if(r.sel===false||!r.al.length)return;const g=r.g;g.txIds=g.txIds||[];let ok=0;
-  r.al.forEach((o,k)=>{const sb=o.i.subs.find(z=>z.n==o.s),u=sum(st.tx.filter(t=>t.itemId==o.i.id&&t.sub==o.s),t=>t.amount);
-   if(!sb||r2(sb.a-u)<o.a-.005){sk++;return}
-   const id='TX-'+ts+'-'+ri+'-'+k;st.tx.push({id,itemId:o.i.id,docNo:'เบิกตรง (ตัดจากทะเบียน GFMIS)',date:g.date,sub:o.s,amount:o.a,note:`${g.dtype} ${g.doc}${g.ref?' · '+g.ref:''} · ${g.vendor}`,status:'DISBURSED',gDoc:g.doc,gDate:g.date,officer:'ตัดงบจากทะเบียน GFMIS',dika:'',btype:'',wk:isoWk(g.date),src:'gl',batch:''});g.txIds.push(id);tn++;amt+=o.a;ok=1});
-  if(ok)n++});
- if(!tn)return toast('ไม่มีรายการที่ตัดงบได้',1);
- save();$('dK').close();render();toast(`ตัดงบ ${tn} ยอดจัดสรร จาก ${n} เอกสาร GFMIS · รวม ${m(r2(amt))} บาท`+(sk?` · ข้าม ${sk}`:''))}
-{const _r3=render;render=function(){_r3();renderGK()}}
-
-// ===== นำเข้ารายงาน GFMIS (PDF) รายสัปดาห์: บันทึกหมายเลขเบิก / เลขที่ฎีกา / ประเภทงบประมาณ =====
-const iso=d=>d.toISOString().slice(0,10);
-const isoWk=x=>{if(!x)return'';const d=new Date(x+'T00:00:00Z'),dy=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-dy+3);const y=d.getUTCFullYear(),j=new Date(Date.UTC(y,0,4));
- return`${y}-W${String(1+Math.round(((d-j)/864e5-3+((j.getUTCDay()+6)%7))/7)).padStart(2,'0')}`};
-const wkS=w=>{const[y,k]=w.split('-W').map(Number),j=new Date(Date.UTC(y,0,4));j.setUTCDate(j.getUTCDate()-((j.getUTCDay()+6)%7)+(k-1)*7);return j};
-const wkLbl=w=>{if(!/^\d{4}-W\d+$/.test(w))return w;const a=wkS(w),e=new Date(a);e.setUTCDate(e.getUTCDate()+6);return`${w.replace('-W',' สัปดาห์ที่ ')} (${td(iso(a))} – ${td(iso(e))})`};
-const dg=x=>String(x||'').replace(/\D/g,''),nz=x=>String(x||'').replace(/ค่า|[^ก-๙]/g,'');
-const simi=(a,b)=>{a=nz(a);b=nz(b);return!!a&&!!b&&(a.includes(b)||b.includes(a))};
-const WPROMPT=sc=>`คุณคือผู้ช่วยฝ่ายการเงินราชการ อ่านรายงาน/เอกสารจากระบบ GFMIS (New GFMIS Thai) ที่แนบ (เช่น รายงานการเบิกจ่าย ฎีกา ขบ.) แล้วกลั่นเฉพาะรายการเบิกจ่ายของหน่วย "${sc||'ศูนย์การทหารม้า (ศม.) หน่วยถือจ่าย 19-175'}"
-ตอบเป็น JSON อย่างเดียว: {"rows":[{"no":"หมายเลขเบิก/เลขที่เอกสารเบิก","dika":"เลขที่ฎีกาเบิก","btype":"ประเภทงบประมาณ เช่น งบบุคลากร งบดำเนินงาน งบรายจ่ายอื่น","code":"รหัสงบประมาณตามที่ปรากฏในเอกสาร","sub":"หมวดรายจ่าย/ประเภทรายจ่าย","amount":0,"date":"YYYY-MM-DD (ค.ศ.)","ref":"เลขที่เอกสารตัดงบ/หนังสือที่อ้างถึง ถ้ามี","desc":"รายการสั้น ๆ"}]}
-กฎ: 1 แถวต่อ 1 รายการเบิก · แปลง พ.ศ. เป็น ค.ศ. · จำนวนเงินเป็นตัวเลขไม่มีจุลภาค · ห้ามเดาข้อมูลที่ไม่มีในเอกสาร ให้เว้นว่าง · ถ้าไม่พบรายการให้ตอบ {"rows":[]}`;
-async function gem(parts){const c=aiCfg(),r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',temperature:0}})});
- const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
- const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('').replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,'').trim();
- if(!t)throw new Error('Gemini ไม่ส่งข้อมูลกลับ');return JSON.parse(t)}
-function openW(){$('wwk').value=isoWk(today());$('wpdf').value='';$('wjs').value='';$('wstat').textContent='';wmatch();$('dW').showModal()}
-async function runW(){
- const fs=[...$('wpdf').files];if(!fs.length)return toast('เลือกไฟล์ PDF ก่อน',1);
- if(!aiCfg().key){toast('กรุณาใส่ Gemini API Key ก่อน',1);return openAI()}
- if(fs.reduce((a,f)=>a+f.size,0)>15e6)return toast('ไฟล์รวมเกิน 15 MB ให้แบ่งนำเข้าทีละส่วน',1);
- $('wgo').disabled=true;$('wstat').textContent='กำลังให้ Gemini อ่านรายงาน GFMIS...';
- try{const parts=[];for(const f of fs)parts.push({inline_data:{mime_type:'application/pdf',data:await b64(f)}});parts.push({text:WPROMPT($('wscope').value.trim())});
-  $('wjs').value=JSON.stringify(await gem(parts),null,1);$('wstat').textContent='อ่านเสร็จ ตรวจผลจับคู่ก่อนบันทึก';wmatch()
- }catch(e){$('wstat').textContent='ผิดพลาด: '+e.message;toast('อ่านรายงาน GFMIS ไม่สำเร็จ',1)}
- $('wgo').disabled=false}
-let WM=[];
-function wmatch(){
- let rows;try{const o=JSON.parse($('wjs').value);rows=Array.isArray(o)?o:o.rows;if(!Array.isArray(rows))throw 0}
- catch(e){WM=[];$('wsum').innerHTML=$('wjs').value.trim()?'JSON ไม่ถูกต้อง':'';$('wbtn').disabled=true;return}
- const used=new Set(),pend=st.tx.filter(t=>t.status=='PENDING_GFMIS');
- WM=rows.map(r=>{const a=r2(Number(r.amount)),no=String(r.no||'').trim(),dk=String(r.dika||'').trim(),x={r,a,no,dk,kind:'none',note:'ไม่พบใบตัดงบ/รายการที่ตรงกัน'};
-  if(!(a>0)||!no){x.note='ข้อมูลไม่ครบ (ต้องมีหมายเลขเบิกและจำนวนเงิน)';return x}
-  if(st.tx.some(t=>t.status=='DISBURSED'&&t.gDoc==no&&(t.dika||'')==dk&&Math.abs(t.amount-a)<.005)){x.kind='dup';x.note='เคยบันทึกแล้ว (ข้าม)';return x}
-  let c=pend.filter(t=>!used.has(t.id)&&Math.abs(t.amount-a)<.005);
-  if(c.length>1){const b=c.filter(t=>r.ref&&t.docNo.replace(/\s/g,'')==String(r.ref).replace(/\s/g,'')),b2=c.filter(t=>simi(t.sub,r.sub));c=b.length?b:b2.length?b2:c}
-  if(c.length){const t=c[0],i=item(t.itemId)||{};used.add(t.id);x.kind='pend';x.tx=t;x.note=`จับคู่ใบตัดงบ ${t.docNo} · ${i.no||''} ${t.sub}${c.length>1?' (คาดว่า)':''}`;return x}
-  const cs=[];st.items.forEach(i=>{const g=GF[i.gf]||GF.A;if(r.code&&dg(r.code)!=dg(i.code)&&dg(r.code)!=g[0])return;
-   i.subs.forEach(s=>{const u=sum(st.tx.filter(t=>t.itemId==i.id&&t.sub==s.n),t=>t.amount);if(simi(s.n,r.sub)&&r2(s.a-u)>=a-.005)cs.push({i,s})})});
-  if(cs.length==1){x.kind='new';x.item=cs[0].i;x.sub=cs[0].s.n;x.note=`เบิกตรง (ไม่มีใบตัดงบ) → ${cs[0].i.no} ${cs[0].s.n}`}
-  else if(cs.length>1)x.note=`เป็นไปได้ ${cs.length} รายการ ให้ ผคง. ตัดงบก่อน แล้วจับคู่ใหม่`;
-  return x});
- $('wsum').innerHTML=`<table><thead><tr><th></th><th>หมายเลขเบิก</th><th>เลขที่ฎีกา</th><th>ประเภทงบ</th><th>วันที่</th><th class="n">จำนวนเงิน</th><th>ผลการจับคู่</th></tr></thead><tbody>${WM.map((x,i)=>`<tr><td><input type="checkbox" id="wc${i}" style="width:auto" ${x.kind=='pend'||x.kind=='new'?'checked':'disabled'}></td><td>${esc(x.no)}</td><td>${esc(x.dk)}</td><td>${esc(x.r.btype)}</td><td>${esc(x.r.date)}</td><td class="n">${m(x.a)}</td><td style="color:${x.kind=='none'?'#be123c':x.kind=='dup'?'#64748b':'#065f46'}">${esc(x.note)}</td></tr>`).join('')||'<tr><td colspan="7" class="l">ไม่พบรายการเบิกจ่าย</td></tr>'}</tbody></table>`;
- $('wbtn').disabled=!WM.some(x=>x.kind=='pend'||x.kind=='new')}
-function doW(e){e.preventDefault();const wk=$('wwk').value||isoWk(today()),bid='B-'+Date.now();let mt=0,cr=0,amt=0;
- WM.forEach((x,i)=>{const cb=$('wc'+i);if(!cb||!cb.checked)return;
-  const base={status:'DISBURSED',gDoc:x.no,dika:x.dk,btype:String(x.r.btype||'').trim(),gDate:/^\d{4}-\d{2}-\d{2}$/.test(x.r.date||'')?x.r.date:today(),officer:'นำเข้าจากรายงาน GFMIS (PDF)',wk,src:'pdf',batch:bid};
-  if(x.kind=='pend'){const t=st.tx.find(y=>y.id==x.tx.id);if(!t||t.status!='PENDING_GFMIS')return;Object.assign(t,base);mt++;amt+=x.a}
-  else{const u=sum(st.tx.filter(t=>t.itemId==x.item.id&&t.sub==x.sub),t=>t.amount),sb=x.item.subs.find(z=>z.n==x.sub);if(!sb||r2(sb.a-u)<x.a-.005)return;
-   st.tx.push(Object.assign({id:'TX-'+Date.now()+'-'+i,itemId:x.item.id,docNo:'เบิกตรงผ่าน GFMIS',date:base.gDate,sub:x.sub,amount:x.a,note:String(x.r.desc||'ตัดงบผ่านการเบิก GFMIS')},base));cr++;amt+=x.a}});
- if(!mt&&!cr)return toast('ไม่มีรายการที่บันทึกได้',1);
- (st.batches=st.batches||[]).push({id:bid,wk,date:today(),at:Date.now(),files:[...$('wpdf').files].map(f=>f.name),rows:WM.length,matched:mt,created:cr,amount:r2(amt)});
- save();$('dW').close();render();show('w');toast(`บันทึกเบิกจ่ายรอบ ${wk}: จับคู่ ${mt} · เบิกตรง ${cr} · ยอด ${m(amt)} บาท`)}
-function renderW(){
- const B=st.batches||[],cw=isoWk(today()),has=B.some(b=>b.wk==cw),pc=st.tx.filter(t=>t.status=='PENDING_GFMIS').length;
- $('wkn').innerHTML=`${has?'✔':'⏰'} รอบ ${esc(wkLbl(cw))}: ${has?'นำเข้ารายงาน GFMIS แล้ว':'ยังไม่ได้นำเข้ารายงาน GFMIS ประจำสัปดาห์'} · ใบตัดงบรอเบิก ${pc} รายการ <button class="btn s p" onclick="openW()">นำเข้ารายงาน GFMIS</button>`;
- $('wkn').style.background=has?'#ecfdf5':'#fffbeb';
- $('wbt').innerHTML=[...B].sort((a,b)=>b.at-a.at).map(b=>`<tr><td>${esc(wkLbl(b.wk))}</td><td>${td(b.date)}</td><td>${esc((b.files||[]).join(', '))}</td><td class="n">${b.rows}</td><td class="n">${b.matched}</td><td class="n">${b.created}</td><td class="n"><b>${m(b.amount)}</b></td></tr>`).join('')||'<tr><td colspan="7" class="l" style="text-align:center">ยังไม่เคยนำเข้ารายงาน GFMIS</td></tr>';
- const mp={};st.tx.filter(t=>t.status=='DISBURSED').forEach(t=>{const k=(t.wk||'ไม่ระบุ')+'|'+(t.btype||'ไม่ระบุ');mp[k]=(mp[k]||0)+t.amount});
- $('wss').innerHTML=Object.keys(mp).sort().reverse().map(k=>{const[w,b]=k.split('|');return`<tr><td>${esc(wkLbl(w))}</td><td>${esc(b)}</td><td class="n">${m(r2(mp[k]))}</td></tr>`}).join('')||'<tr><td colspan="3" class="l" style="text-align:center">ยังไม่มีรายการเบิกจ่าย</td></tr>'}
-{const _r=render;render=function(){_r();renderW()}}
-
-st=load();render();show('g');
-(async()=>{if(!window.showDirectoryPicker)return setFs('na');dirH=await hget('dir');if(!dirH)return setFs('off');
- try{if(await perm(dirH,false))await syncFs();else setFs('need')}catch(e){setFs('need')}})();
-</script>
-</body>
-</html>
+let nRows=[];
+const NPROMPT=`คุณคือผู้ช่วยอ่านรายงานจากระบบ GFMIS รหัส NFMA46 (รายงานเกี่ยวกับการจัดสรร/โอน/รับงบประมาณ) ที่แนบเป็น PDF อ่านทุกหน้าและทุกแถวอย่างละเอียด ห้ามข้าม ห้ามเดา ห้ามสร้างข้อมูลที่ไม่มีในเอกสาร
+ดึงแต่ละรายการที่เป็นการได้รับ/จัดสรรงบประมาณ (หรือการลด/โอนคืน/ถอนงบ ซึ่งให้ใส่จำนวนเงินเป็นค่าลบ) เป็น JSON เท่านั้น รูปแบบ: {"reportTitle":"ชื่อรายงานที่พิมพ์","rows":[{"docNo":"เลขที่เอกสาร/เลขที่ใบจัดสรร","docDate":"dd.mm.yyyy ตามที่พิมพ์","code1":"รหัสงบประมาณ/รหัสหน่วยงาน-ผลผลิต-กิจกรรม (11 หลักถ้ามี)","code2":"รหัสแหล่งของเงิน/รหัสรายการ/รหัสกองทุน (ชุดตัวเลขสั้นที่ตามหลังรหัสงบ ถ้ามี)","desc":"ชื่อรายการ/หมวดรายจ่าย/รายละเอียดที่พิมพ์","amount":จำนวนเงินที่ได้รับ}],"totalAmount":ผลรวมท้ายรายงาน หรือ null}
+ตัวเลขเป็น number ไม่มีเครื่องหมายจุลภาค ถ้าไม่มีค่าให้ใส่ "" อย่าใส่ค่าที่ไม่ปรากฏในเอกสาร`;
+const nk=x=>[x.docNo,x.code1,x.code2,x.amount].join('|');
+function openN(){if(!cfg().key){toast('ตั้งค่า API Key ก่อน');return openAI()}nRows=[];$('nTb').innerHTML='';$('nSum').style.display='none';$('nSt').textContent='';$('nF').value='';$('dN').showModal()}
+async function runN(){const fs=[...$('nF').files];if(!fs.length)return toast('เลือกไฟล์ PDF ก่อน');const c=cfg();nRows=[];const notes=[];$('nGo').disabled=true;
+ try{for(const f of fs){$('nSt').textContent='กำลังอ่าน '+f.name+' ...';const d=await b64(f);const r1=await gem(c.m1,d,NPROMPT);let r2=null;
+  if(c.m2){$('nSt').textContent='ตรวจซ้ำ '+f.name+' ...';try{r2=await gem(c.m2,d,NPROMPT)}catch(e){notes.push(f.name+': ตรวจซ้ำไม่สำเร็จ ('+e.message+')')}}
+  const rows=(r1.rows||[]).map(x=>({...x,amount:num(x.amount),code1:String(x.code1||'').trim(),code2:String(x.code2||'').trim(),docNo:String(x.docNo||'').trim(),f:f.name,err:[]}));
+  const s=rows.reduce((a,x)=>a+x.amount,0);if(r1.totalAmount!=null&&r1.totalAmount!==''&&Math.abs(s-num(r1.totalAmount))>.01)notes.push(f.name+': ผลรวมที่อ่านได้ '+fm(s)+' ไม่ตรงรายงาน '+fm(num(r1.totalAmount)));
+  if(r2){const m=new Map((r2.rows||[]).map(x=>[String(x.docNo||'').trim()+'|'+String(x.code1||'').trim()+'|'+String(x.code2||'').trim(),num(x.amount)]));
+   rows.forEach(x=>{const k=x.docNo+'|'+x.code1+'|'+x.code2;if(!m.has(k))x.err.push('โมเดลตรวจซ้ำไม่พบรายการนี้');else if(Math.abs(m.get(k)-x.amount)>.005)x.err.push('ยอดไม่ตรงกับโมเดลตรวจซ้ำ ('+fm(m.get(k))+')')});
+   if((r2.rows||[]).length!==rows.length)notes.push(f.name+': จำนวนรายการ 2 โมเดลไม่เท่ากัน ('+rows.length+' / '+(r2.rows||[]).length+')')}
+  nRows.push(...rows)}}catch(e){notes.push('ผิดพลาด: '+e.message+(/Failed to fetch/.test(e.message)?' (ต้องเปิดไฟล์นี้จากเครื่องและต่ออินเทอร์เน็ต)':''))}
+ const have=new Set((st.rcv||[]).map(r=>r.k)),seen=new Set();
+ nRows.forEach(x=>{if(!x.code1&&!x.desc)x.err.push('ไม่พบรหัสงบ/รายละเอียด');if(!x.amount)x.err.push('ไม่พบจำนวนเงิน');if(x.amount<0)x.err.push('จำนวนเงินติดลบ (ลด/ถอนงบ) โปรดตรวจสอบ');
+  const k=nk(x);x.dup=have.has(k)||seen.has(k);seen.add(k);x.on=!x.err.length&&!x.dup});
+ $('nGo').disabled=false;$('nSt').textContent='เสร็จแล้ว';drawN(notes)}
+function drawN(notes){const sel=nRows.filter(x=>x.on);$('nSum').style.display='block';
+ $('nSum').innerHTML='อ่านได้ <b>'+nRows.length+'</b> รายการ รวม <b>'+fm(nRows.reduce((a,x)=>a+x.amount,0))+'</b> บาท · เลือกบันทึก <b>'+sel.length+'</b> รายการ ('+fm(sel.reduce((a,x)=>a+x.amount,0))+' บาท)<div class="hint">กรุณาตรวจรหัสงบให้ตรงกับรายการเบิกจ่ายเดิมก่อนบันทึก</div>'+notes.map(n=>'<div class="warn">⚠ '+esc(n)+'</div>').join('');
+ $('nTb').innerHTML=nRows.map((x,i)=>`<tr><td><input type="checkbox" ${x.on?'checked':''} onchange="nRows[${i}].on=this.checked;drawN([])" style="width:auto"></td><td>${esc(dIso(x.docDate))}</td><td>${esc(x.docNo)}</td><td>${esc(x.code1)}${x.code2?' / '+esc(x.code2):''}</td><td>${esc(x.desc)}</td><td class="n">${fm(x.amount)}</td><td>${x.dup?'<span class="tag pe">มีในระบบแล้ว/ซ้ำ</span>':''}${x.err.map(e=>`<div class="warn">${esc(e)}</div>`).join('')||(x.dup?'':'<span class="tag ok">ผ่าน</span>')}</td></tr>`).join('')}
+function saveN(){const sel=nRows.filter(x=>x.on);if(!sel.length)return toast('ไม่มีรายการที่เลือก');st.rcv=st.rcv||[];
+ sel.forEach(x=>{const nm='รหัสงบ '+(x.code1||x.desc)+(x.code2?' / '+x.code2:'');let i=st.items.find(k=>k.name===nm);
+  if(!i){i={id:uid(),no:'',name:nm,code:x.code1+x.code2,auto:false,subs:[{n:'งบรวม',a:0}]};st.items.push(i)}
+  else if(i.auto){i.auto=false;i.subs.forEach(s=>s.a=0)}
+  i.subs[0].a+=x.amount;st.rcv.push({id:uid(),k:nk(x),itemId:i.id,docNo:x.docNo,date:dIso(x.docDate),desc:x.desc,amount:x.amount})});
+ save();render();$('dN').close();toast('รับงบ '+sel.length+' รายการ รวม '+fm(sel.reduce((a,x)=>a+x.amount,0))+' บาท')}
+function rcvCard(){const r=(st.rcv||[]).slice().reverse();return`<div class="c"><b>ประวัติรับงบ (นำเข้าจาก GFMIS NFMA46)</b><div class="tw"><table><thead><tr><th>วันที่</th><th>เลขที่เอกสาร</th><th>รายการ</th><th class="n">จำนวนเงิน</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.docNo)}</td><td>${esc((item(x.itemId)||{}).name)}<div class="l">${esc(x.desc)}</div></td><td class="n">${fm(x.amount)}</td></tr>`).join('')||'<tr><td colspan=4 class="hint">ยังไม่มีการนำเข้ารับงบ</td></tr>'}</tbody></table></div></div>`}
+load();role('f');
+</script></body></html>

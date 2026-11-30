@@ -128,12 +128,15 @@ input,select,textarea{font:inherit;padding:7px 9px;border:1px solid #cbd5e1;bord
   <label>หมวดรายจ่ายย่อย — บรรทัดละ 1 หมวด รูปแบบ  ชื่อหมวด: จำนวนเงิน *<textarea id="rsub" rows="5" required placeholder="ค่าเบี้ยเลี้ยง: 53310&#10;ค่าอาหาร: 267400"></textarea></label>
   <div class="row"><button type="button" class="btn" onclick="$('dR').close()">ปิด</button><button class="btn p">บันทึก</button></div></form></dialog>
 
-<dialog id="dM" style="width:min(760px,96vw)"><div class="dh">บันทึกการเบิกงบประมาณด้วยตนเอง</div>
+<dialog id="dM" style="width:min(980px,97vw)"><div class="dh">บันทึกการเบิกงบประมาณด้วยตนเอง</div>
  <form class="db" onsubmit="subM(event)" style="max-height:84vh;overflow:auto">
   <div class="c" style="margin:0;background:#fffbeb">
    <label>แนบ PDF เอกสารเบิก (ไม่บังคับ) — ให้ Gemini อ่านแล้วกรอกข้อมูลและลิงก์รหัสงบประมาณให้<input type="file" id="mpdf" accept="application/pdf" multiple></label>
    <div class="row" style="justify-content:flex-start;align-items:center;margin-top:8px"><button type="button" class="btn a" id="mgo" onclick="runM()">ให้ Gemini อ่านเอกสาร</button><span class="l" id="mst"></span></div>
-   <label id="mrw" hidden style="margin-top:8px">พบหลายรายการในเอกสาร เลือกรายการที่จะบันทึก<select id="mrs" onchange="mPick(this.value)"></select></label>
+   <div id="mbatch" hidden style="margin-top:10px">
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><label style="display:flex;gap:6px;align-items:center;font-weight:600;font-size:.85rem"><input type="checkbox" id="mall" style="width:auto" onchange="mAll(this.checked)"> เลือกทั้งหมด <span class="l" id="mcnt"></span></label><button type="button" class="btn p" id="mbs" onclick="saveMB()">บันทึกรายการที่เลือก</button></div>
+    <div class="tw"><table><thead><tr><th></th><th>วันที่</th><th class="n">จำนวนเงิน</th><th>เลขที่เอกสาร</th><th>ผลการจับคู่ / ลิงก์งบ</th><th></th></tr></thead><tbody id="mbody"></tbody></table></div>
+   </div>
    <div class="l" id="mrm" style="margin-top:6px"></div>
   </div>
   <div class="r2"><label>วัน เดือน ปี ที่เบิก *<input type="date" id="mdate" required></label><label>จำนวนเงิน (บาท) *<input type="number" step="0.01" min="0.01" id="mamt" required oninput="mLink()"></label></div>
@@ -417,7 +420,7 @@ async function connectFs(){
 window.addEventListener('beforeunload',e=>{if(ft){e.preventDefault();e.returnValue=''}});
 
 // ===== บันทึกการเบิกด้วยตนเอง: กรอก วันที่ / จำนวนเงิน / เลขที่เอกสารอ้างอิง (+ แนบ PDF ให้ Gemini อ่านและลิงก์รหัสงบ) =====
-let MU=null,MSEL='',MX=null,MR=[],MFN='';
+let MU=null,MSEL='',MX=null,MR=[],MFN='',MIDX=null;
 const MFB=['gemini-3.1-pro-preview','gemini-2.5-pro','gemini-3.7-flash'];
 function mItems(){const q=$('mq').value.toLowerCase().trim(),cur=$('mit').value,by={};let n=0;
  st.items.forEach(i=>{if(q&&!(i.no+' '+i.name+' '+i.code+' '+((ord(i.o)||{}).no||'')).toLowerCase().includes(q))return;(by[i.o]=by[i.o]||[]).push(i);n++});
@@ -443,8 +446,8 @@ function mLink(){const a=r2(parseFloat($('mamt').value)||0),clean=x=>String(x||'
  if(L.length)box.innerHTML='<b>พบใบตัดงบ ผคง. ที่รอเบิก ซึ่งอาจเป็นรายการเดียวกัน</b><span class="l"> (เลือกเพื่อปิดใบตัดงบนั้น แทนการตัดยอดซ้ำ)</span>'+L.map(x=>{const t=x.t,i=item(t.itemId)||{};return`<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:6px"><input type="radio" name="mpr" value="${esc(t.id)}" style="width:auto;margin-top:4px" ${MSEL==t.id?'checked':''} ${x.am?'':'disabled'} onchange="mPickP(this.value)"><span>${esc(t.docNo)} · <code>${esc(i.code)}</code> ข้อ ${esc(i.no)} ${esc(t.sub)} · <b>${m(t.amount)}</b> บาท${x.rm?' <span class="tag ok">เลขที่เอกสารตรง</span>':''}${x.am?'':' <span class="tag pe">จำนวนเงินไม่ตรง</span>'}</span></label>`}).join('')+`<label style="display:flex;gap:8px;font-weight:400;margin-top:6px"><input type="radio" name="mpr" value="" style="width:auto" ${MSEL?'':'checked'} onchange="mPickP('')">ไม่ผูกใบตัดงบ — บันทึกเป็นเบิกตรง (ตัดยอดจากหมวดย่อยของรหัสงบด้านล่าง)</label>`;
  $('mdirect').hidden=!!MSEL;mMax()}
 function mPickP(v){MU=v;mLink()}
-function openM(){MU=null;MSEL='';MX=null;MR=[];MFN='';
- ['mq','mdoc','mamt','mpdf'].forEach(k=>$(k).value='');$('mdate').value=today();$('mst').textContent='';$('mrm').textContent='';$('mrw').hidden=true;$('mgo').disabled=false;
+function openM(){MU=null;MSEL='';MX=null;MR=[];MFN='';MIDX=null;
+ ['mq','mdoc','mamt','mpdf'].forEach(k=>$(k).value='');$('mdate').value=today();$('mst').textContent='';$('mrm').textContent='';$('mbatch').hidden=true;$('mbody').innerHTML='';$('mgo').disabled=false;
  mItems();mLink();$('dM').showModal()}
 const MPROMPT=()=>{const L=st.items.map(i=>`- รหัส ${i.code} | ข้อ ${i.no} | ${i.name} | หมวดย่อย: ${i.subs.map(s=>s.n).join(' ; ')}`).join('\n');
  return`คุณคือผู้ตรวจสอบเอกสารการเงินราชการ (ศูนย์การทหารม้า หน่วยถือจ่าย 19-175) อ่านเอกสาร PDF ที่แนบอย่างละเอียดทุกหน้า รวมทั้งตาราง ตราประทับ และลายมือ แล้วกลั่นข้อมูลการเบิกจ่ายงบประมาณทุกรายการที่พบ
@@ -466,13 +469,56 @@ async function runM(){
  $('mgo').disabled=true;$('mst').textContent=`กำลังให้ Gemini (${c.model2}) อ่านเอกสารอย่างละเอียด อาจใช้เวลาสักครู่...`;
  try{const parts=[];for(const f of fs)parts.push({inline_data:{mime_type:'application/pdf',data:await b64(f)}});parts.push({text:MPROMPT()});
   const{o,md}=await gemM(parts,[c.model2].concat(MFB.filter(x=>x!=c.model2)));
-  MR=(Array.isArray(o)?o:o.rows||[]).filter(r=>r&&(Number(String(r.amount).replace(/,/g,''))>0||r.no||r.ref));MFN=fs.map(f=>f.name).join(', ');
-  if(!MR.length){$('mst').textContent='ไม่พบรายการเบิกในเอกสาร กรอกข้อมูลเองได้';$('mrw').hidden=true}
-  else{$('mrs').innerHTML=MR.map((r,i)=>`<option value="${i}">${i+1}. ${esc(r.date||'-')} · ${m(Number(String(r.amount).replace(/,/g,'')))} บาท · ${esc(r.no||r.ref||'')}</option>`).join('');
-   $('mrw').hidden=MR.length<2;mPick(0);$('mst').textContent=`อ่านเสร็จด้วย ${md} · พบ ${MR.length} รายการ · ตรวจความถูกต้องก่อนบันทึก`+(md!=c.model2?` (โมเดล ${c.model2} ใช้ไม่ได้ จึงสลับมาใช้ตัวนี้)`:'')}
+  MFN=fs.map(f=>f.name).join(', ');MX=null;MIDX=null;$('mrm').textContent='';
+  MR=(Array.isArray(o)?o:o.rows||[]).filter(r=>r&&(Number(String(r.amount).replace(/,/g,''))>0||r.no||r.ref));
+  mRender();
+  $('mst').textContent=MR.length?`อ่านเสร็จด้วย ${md} · พบ ${MR.length} รายการ · ติ๊กเลือกรายการ (หรือเลือกทั้งหมด) แล้วกด "บันทึกรายการที่เลือก"`+(md!=c.model2?` (โมเดล ${c.model2} ใช้ไม่ได้ จึงสลับมาใช้ตัวนี้)`:''):'ไม่พบรายการเบิกในเอกสาร กรอกข้อมูลเองได้'
  }catch(e){console.error(e);$('mst').textContent='ผิดพลาด: '+e.message;toast('อ่านเอกสารไม่สำเร็จ',1)}
  $('mgo').disabled=false}
-function mPick(i){mFill(MR[Number(i)])}
+// จับคู่รายการที่ AI อ่านได้ กับใบตัดงบที่รอเบิก / รหัสงบในระบบ
+function mMatchAll(){const used=new Set(),plan={},cl=x=>String(x||'').replace(/\s/g,'');
+ MR.forEach(r=>{r.a=r2(Number(String(r.amount??'').replace(/,/g,''))||0);
+  if(r.done){r.mt={k:'done',note:'บันทึกแล้ว'};return}
+  const no=String(r.no||'').trim(),ref=String(r.ref||'').trim(),doc=no||ref;
+  if(!(r.a>0)||!doc){r.mt={k:'bad',note:'ข้อมูลไม่ครบ (ต้องมีจำนวนเงินและเลขที่เอกสาร)'};return}
+  if(st.tx.some(t=>t.status=='DISBURSED'&&t.gDoc==doc&&Math.abs(t.amount-r.a)<.005)){r.mt={k:'dup',note:'เคยบันทึกแล้ว (ข้าม)'};return}
+  const cd=String(r.item_code||'').trim(),dc=dg(cd),it=cd?(st.items.find(i=>i.code==cd)||(dc?st.items.find(i=>dg(i.code)==dc):null)):null;
+  let c=st.tx.filter(t=>t.status=='PENDING_GFMIS'&&!used.has(t.id)&&Math.abs(t.amount-r.a)<.005),dm=false;
+  if(c.length>1){const b=c.filter(t=>[no,ref].some(z=>z&&cl(t.docNo)==cl(z))),b2=it?c.filter(t=>t.itemId==it.id&&(!r.sub||simi(t.sub,r.sub))):[];c=b.length?b:b2.length?b2:c;dm=c.length>1}
+  if(c.length){const t=c[0],i=item(t.itemId)||{};used.add(t.id);r.mt={k:'pend',t,note:`จับคู่ใบตัดงบ ${t.docNo} · ${i.no||''} ${t.sub}${dm?' (คาดว่า)':''}`};return}
+  if(it){const s=r.sub?it.subs.find(z=>z.n==r.sub||simi(z.n,r.sub)):null;
+   if(s){const key=it.id+'|'+s.n,u=sum(st.tx.filter(t=>t.itemId==it.id&&t.sub==s.n),t=>t.amount)+(plan[key]||0);
+    if(r2(s.a-u)>=r.a-.005){plan[key]=(plan[key]||0)+r.a;r.mt={k:'new',i:it,s:s.n,note:`เบิกตรง (ไม่มีใบตัดงบ) → ${it.no} ${s.n}`};return}
+    r.mt={k:'none',note:`หมวด ${s.n} วงเงินเหลือไม่พอ — กด "ลิงก์เอง"`};return}
+   r.mt={k:'none',note:`พบรหัสงบ ${it.code} แต่ไม่ทราบหมวดย่อย — กด "ลิงก์เอง"`};return}
+  r.mt={k:'none',note:'ไม่พบใบตัดงบหรือรหัสงบที่ตรง — กด "ลิงก์เอง"'}})}
+const mOk=r=>r.mt&&(r.mt.k=='pend'||r.mt.k=='new');
+function mRender(){mMatchAll();$('mbatch').hidden=!MR.length;
+ const dd=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')?td(x):'-';
+ $('mbody').innerHTML=MR.map((r,i)=>{const k=r.mt.k,can=mOk(r),col=can||k=='done'?'#065f46':k=='dup'?'#64748b':'#be123c';
+  return`<tr><td><input type="checkbox" style="width:auto" ${can?'':'disabled'} ${can&&r.sel!==false?'checked':''} onchange="mSelRow(${i},this.checked)"></td><td style="white-space:nowrap">${dd(r.date)}</td><td class="n"><b>${m(r.a)}</b></td><td>${esc(r.no||r.ref||'')}<div class="l">${[r.dika?'ฎีกา '+esc(r.dika):'',esc(r.btype||''),r.confidence?'มั่นใจ '+esc(r.confidence):''].filter(Boolean).join(' · ')}</div></td><td style="color:${col}">${esc(r.mt.note)}${r.remark?`<div class="l">${esc(r.remark)}</div>`:''}</td><td>${k=='done'||k=='dup'?'':`<button type="button" class="btn s" onclick="mEdit(${i})">ลิงก์เอง</button>`}</td></tr>`}).join('');
+ mCount()}
+function mCount(){const ok=MR.filter(mOk),sel=ok.filter(r=>r.sel!==false);
+ $('mcnt').textContent=`${sel.length}/${ok.length} รายการ · ${m(sum(sel,r=>r.a))} บาท`;
+ $('mall').checked=!!ok.length&&sel.length==ok.length;$('mall').disabled=!ok.length;$('mbs').disabled=!sel.length}
+function mSelRow(i,v){MR[i].sel=v;mCount()}
+function mAll(v){MR.forEach(r=>{if(mOk(r))r.sel=v});mRender()}
+function mEdit(i){MIDX=i;mFill(MR[i]);$('mdoc').scrollIntoView({block:'center',behavior:'smooth'})}
+function saveMB(){let np=0,nn=0,sk=0,amt=0;
+ MR.forEach((r,i)=>{if(r.done||r.sel===false||!mOk(r))return;
+  const doc=String(r.no||r.ref||'').trim(),dt=/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:today(),fn=MFN?' · ไฟล์ '+MFN:'';
+  const base={status:'DISBURSED',gDoc:doc,gDate:dt,officer:'บันทึกด้วยตนเอง (Gemini อ่านเอกสาร)',dika:String(r.dika||'').trim(),btype:String(r.btype||'').trim(),wk:isoWk(dt),src:'manual-ai',batch:''};
+  if(r.mt.k=='pend'){const t=st.tx.find(x=>x.id==r.mt.t.id);if(!t||t.status!='PENDING_GFMIS'){sk++;return}Object.assign(t,base);t.note=(t.note||'')+fn;r.done=true;np++;amt+=r.a}
+  else{const it=r.mt.i,sb=it.subs.find(z=>z.n==r.mt.s),u=sum(st.tx.filter(t=>t.itemId==it.id&&t.sub==r.mt.s),t=>t.amount);
+   if(!sb||r2(sb.a-u)<r.a-.005){sk++;return}
+   st.tx.push(Object.assign({id:'TX-'+Date.now()+'-'+i,itemId:it.id,docNo:'เบิกตรง (บันทึกด้วยตนเอง)',date:dt,sub:r.mt.s,amount:r.a,note:(r.desc||'เบิกจ่ายผ่าน GFMIS')+fn},base));r.done=true;nn++;amt+=r.a}});
+ if(!np&&!nn){mRender();return toast(sk?'บันทึกไม่ได้ ใบตัดงบถูกใช้ไปแล้วหรือวงเงินไม่พอ':'ไม่มีรายการที่เลือก',1)}
+ save();render();mRender();
+ toast(`บันทึกเบิกแล้ว ${np+nn} รายการ (ปิดใบตัดงบ ${np} · เบิกตรง ${nn}) ยอด ${m(amt)} บาท`+(sk?` · ข้าม ${sk}`:''));
+ if(MR.every(r=>r.mt.k=='done'||r.mt.k=='dup')){$('dM').close();show('t')}}
+function mAfter(){if(MIDX!=null&&MR[MIDX])MR[MIDX].done=true;MIDX=null;MX=null;MU=null;render();show('t');
+ if(MR.length){mRender();if(!MR.every(r=>r.mt.k=='done'||r.mt.k=='dup')){['mdoc','mamt'].forEach(k=>$(k).value='');$('mrm').textContent='';mLink();return}}
+ $('dM').close()}
 function mFill(r){MX=r||null;MU=null;if(!r)return;
  if(/^\d{4}-\d{2}-\d{2}$/.test(r.date||''))$('mdate').value=r.date;
  const a=Number(String(r.amount??'').replace(/,/g,''));if(a>0)$('mamt').value=r2(a);
@@ -490,12 +536,12 @@ function subM(e){e.preventDefault();const a=r2(parseFloat($('mamt').value)),no=$
  if(MSEL){const t=st.tx.find(x=>x.id==MSEL);if(!t||t.status!='PENDING_GFMIS')return toast('ใบตัดงบนี้ถูกเบิกหรือยกเลิกไปแล้ว',1);
   if(Math.abs(t.amount-a)>=.005)return toast(`จำนวนเงินต้องเท่ากับใบตัดงบ ${m(t.amount)} บาท`,1);
   Object.assign(t,base);if(fn)t.note=(t.note||'')+fn;
-  save();$('dM').close();render();show('t');return toast(`ปิดใบตัดงบ ${t.docNo} · เบิก ${m(a)} บาท แล้ว`)}
+  save();mAfter();return toast(`ปิดใบตัดงบ ${t.docNo} · เบิก ${m(a)} บาท แล้ว`)}
  const i=item($('mit').value),o=$('msub').selectedOptions[0];
  if(!i||!o||o.disabled)return toast('เลือกรหัสงบประมาณและหมวดย่อยที่ยังมีวงเงินเหลือ (ลิงก์ตัดงบ)',1);
  const mx=Number(o.dataset.max);if(a>mx+.001)return toast(`จำนวนเงินเกินวงเงินคงเหลือของหมวดนี้ (${m(mx)} บาท)`,1);
  st.tx.push(Object.assign({id:'TX-'+Date.now(),itemId:i.id,docNo:'เบิกตรง (บันทึกด้วยตนเอง)',date:dt,sub:o.value,amount:a,note:(ex.desc||'เบิกจ่ายผ่าน GFMIS')+fn},base));
- save();$('dM').close();render();show('t');toast(`บันทึกเบิก ${m(a)} บาท → ${i.no} ${o.value} แล้ว`)}
+ save();mAfter();toast(`บันทึกเบิก ${m(a)} บาท → ${i.no} ${o.value} แล้ว`)}
 
 // ===== นำเข้ารายงาน GFMIS (PDF) รายสัปดาห์: บันทึกหมายเลขเบิก / เลขที่ฎีกา / ประเภทงบประมาณ =====
 const iso=d=>d.toISOString().slice(0,10);
